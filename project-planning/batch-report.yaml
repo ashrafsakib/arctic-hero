@@ -117,27 +117,27 @@ traceability:
     plan_item: "A-06"
     task: "A-06"
     files: ["app/Services/Booking/RouteEstimator.php", "app/Services/Booking/FareCalculator.php", "app/Services/Booking/BookingNotificationService.php"]
-    status: "implemented and locally verified; merge pending"
+    status: "implemented, verified, and merged to main/origin/main (1a19da9); completion credit applied on 2026-11-30"
   - requirement: "A-08: Customer cancellation request and transition validation"
     plan_item: "A-08"
     task: "A-08"
     files: ["app/Http/Controllers/BookingController.php", "app/Http/Controllers/Admin/BookingController.php", "resources/views/booking/show.blade.php"]
-    status: "implemented and locally verified; merge pending"
+    status: "implemented, verified, and merged to main/origin/main (1a19da9); completion credit applied on 2026-11-30"
   - requirement: "A-09: Review submission, persistence, and eligibility"
     plan_item: "A-09"
     task: "A-09"
     files: ["app/Http/Controllers/BookingController.php", "resources/views/booking/show.blade.php"]
-    status: "implemented and locally verified; merge pending"
+    status: "implemented, verified, and merged to main/origin/main (1a19da9); completion credit applied on 2026-11-30"
   - requirement: "A-10: Phone normalization and profile/registration validation"
     plan_item: "A-10"
     task: "A-10"
     files: ["app/Support/PhoneNumber.php", "app/Http/Controllers/Auth/RegisteredUserController.php", "app/Http/Requests/ProfileUpdateRequest.php"]
-    status: "implemented and locally verified; merge pending"
+    status: "implemented, verified, and merged to main/origin/main (1a19da9); completion credit applied on 2026-11-30"
 protocol_violation: false
 errors: []
 warnings:
   - "No feature specification, constitution, or implementation plan was present; task-breakdown.md defined the scope."
-  - "Changes are locally verified but not committed or merged; planning completion credits remain unchanged."
+  - "Changes were committed to main and pushed to origin/main (through 1a19da9); completion credits were applied on 2026-11-30."
 additional_batches:
   - batch_id: "A14-A20"
     completed_tasks: ["A-14", "A-15", "A-16", "A-17", "A-18", "A-20"]
@@ -195,7 +195,7 @@ additional_batches:
       - command: "git diff --check"
         result: "passed"
     warnings:
-      - "Changes are locally verified but not committed or merged; completion credits remain unchanged."
+      - "Changes were committed to main and pushed to origin/main (through 1a19da9); completion credits were applied on 2026-11-30."
   - batch_id: "A22-A27"
     completed_tasks: ["A-22", "A-23", "A-24", "A-25", "A-26", "A-27"]
     blocked_tasks: []
@@ -253,7 +253,7 @@ additional_batches:
       - command: "Parse batch-report.yaml and checkpoints/tasks-to-impl.yaml"
         result: "passed"
     warnings:
-      - "Changes are locally verified but not committed or merged; completion credits remain unchanged."
+      - "Changes were committed to main and pushed to origin/main (through 1a19da9); completion credits were applied on 2026-11-30."
 test_results:
   batch:
     command: "php artisan test"
