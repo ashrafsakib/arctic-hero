@@ -11,8 +11,10 @@ import {
     notifyToast,
 } from './api-client';
 import * as sampleData from './sample-data';
+import { registerDriverComponents } from './driver-management';
 
 export function registerPhase2Components(Alpine) {
+    registerDriverComponents(Alpine);
     Alpine.data('ahDrawer', (name) => ({
         name,
         open: false,
