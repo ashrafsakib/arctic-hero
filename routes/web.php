@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\PricingRuleController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\ReviewController as AdminReviewController;
 use App\Http\Controllers\Admin\SettingsController;
+use App\Http\Controllers\Admin\VehicleAssignmentController;
 use App\Http\Controllers\Admin\VehicleController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\ContactController;
@@ -79,6 +80,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     Route::get('/customers', [AdminCustomerController::class, 'index'])->name('customers.index');
     Route::get('/customers/{customer}', [AdminCustomerController::class, 'show'])->name('customers.show');
     Route::patch('/customers/{customer}/status', [AdminCustomerController::class, 'updateStatus'])->name('customers.status.update');
+    Route::get('/fleet/assignments', [VehicleAssignmentController::class, 'index'])->name('fleet.assignments');
     Route::resource('vehicles', VehicleController::class);
     Route::resource('drivers', AdminDriverController::class)->only(['index', 'create', 'store', 'show', 'edit', 'update']);
 });

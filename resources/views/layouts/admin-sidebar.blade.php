@@ -7,7 +7,7 @@
     <p id="admin-workspace-label" class="admin-sidebar-label">Workspace</p>
     <nav class="admin-sidebar-nav" aria-labelledby="admin-workspace-label">
         <a @class(['is-current' => request()->routeIs('admin.dashboard')]) @if (request()->routeIs('admin.dashboard')) aria-current="page" @endif href="{{ route('admin.dashboard') }}"><span aria-hidden="true">01</span>Overview</a>
-        <a @class(['is-current' => request()->routeIs('admin.vehicles.*')]) @if (request()->routeIs('admin.vehicles.*')) aria-current="page" @endif href="{{ route('admin.vehicles.index') }}"><span aria-hidden="true">02</span>Fleet management</a>
+        <a @class(['is-current' => request()->routeIs('admin.vehicles.*', 'admin.fleet.*')]) @if (request()->routeIs('admin.vehicles.*', 'admin.fleet.*')) aria-current="page" @endif href="{{ route('admin.vehicles.index') }}"><span aria-hidden="true">02</span>Fleet management</a>
         <a @class(['is-current' => request()->routeIs('admin.contact-submissions.*')]) @if (request()->routeIs('admin.contact-submissions.*')) aria-current="page" @endif href="{{ route('admin.contact-submissions.index') }}"><span aria-hidden="true">03</span>Contact inbox</a>
         <a @class(['is-current' => request()->routeIs('admin.bookings.*')]) @if (request()->routeIs('admin.bookings.*')) aria-current="page" @endif href="{{ route('admin.bookings.index') }}"><span aria-hidden="true">04</span>Bookings</a>
         <a @class(['is-current' => request()->routeIs('admin.pricing-rules.*')]) @if (request()->routeIs('admin.pricing-rules.*')) aria-current="page" @endif href="{{ route('admin.pricing-rules.index') }}"><span aria-hidden="true">05</span>Pricing rules</a>

@@ -12,9 +12,11 @@ import {
 } from './api-client';
 import * as sampleData from './sample-data';
 import { registerDriverComponents } from './driver-management';
+import { registerVehicleAssignmentComponents } from './vehicle-assignment';
 
 export function registerPhase2Components(Alpine) {
     registerDriverComponents(Alpine);
+    registerVehicleAssignmentComponents(Alpine);
     Alpine.data('ahDrawer', (name) => ({
         name,
         open: false,

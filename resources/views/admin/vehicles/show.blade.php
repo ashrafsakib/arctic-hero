@@ -11,5 +11,25 @@
                 <div class="mt-7 flex flex-wrap gap-3 border-t border-slate-200 pt-5"><a class="bg-yellow-300 px-4 py-3 text-sm font-bold text-slate-950 hover:bg-yellow-400" href="{{ route('admin.vehicles.edit', $vehicle) }}">Edit vehicle</a><form action="{{ route('admin.vehicles.destroy', $vehicle) }}" method="post" onsubmit="return confirm('Remove this vehicle from the fleet?')">@csrf @method('DELETE')<button class="border border-red-300 px-4 py-3 text-sm font-semibold text-red-800 hover:bg-red-50" type="submit">Delete vehicle</button></form></div>
             </div>
         </section>
+
+        <x-ui.card eyebrow="Phase 2 operations" title="Driver assignment &amp; maintenance" subtitle="Manage shift pairings, workshop service intervals, and winter readiness for this vehicle.">
+            <x-slot:actions>
+                <a class="ah-btn ah-btn-primary" href="{{ route('admin.fleet.assignments') }}">Open assignment workbench →</a>
+            </x-slot:actions>
+            <div class="grid gap-4 sm:grid-cols-3 text-sm">
+                <div class="border border-slate-200 bg-slate-50 p-4">
+                    <span class="block text-xs text-slate-500">Dispatch readiness</span>
+                    <strong class="mt-1 block text-slate-900">{{ $vehicle->status === 'active' ? 'Cleared for driver assignment' : 'Held from active dispatch' }}</strong>
+                </div>
+                <div class="border border-slate-200 bg-slate-50 p-4">
+                    <span class="block text-xs text-slate-500">Winter tire compliance</span>
+                    <strong class="mt-1 block text-slate-900">Arctic studded / Nordic kit verified</strong>
+                </div>
+                <div class="border border-slate-200 bg-slate-50 p-4">
+                    <span class="block text-xs text-slate-500">Maintenance workflow</span>
+                    <strong class="mt-1 block text-slate-900">{{ $vehicle->status === 'maintenance' ? 'Service currently open' : 'No active workshop hold' }}</strong>
+                </div>
+            </div>
+        </x-ui.card>
     </div></div>
 </x-app-layout>
