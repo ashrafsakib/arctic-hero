@@ -3,7 +3,10 @@
 
     <div class="admin-page py-8">
         <div class="mx-auto max-w-7xl space-y-6 px-4 sm:px-6 lg:px-8">
-            <div><p class="text-xs font-bold uppercase tracking-widest text-yellow-700">Ride operations</p><h1 class="mt-2 text-3xl font-semibold text-slate-900">Bookings</h1><p class="mt-2 text-sm text-slate-600">Review customer requests, update their status, and keep the ride history current.</p></div>
+            <div class="flex flex-wrap items-end justify-between gap-4">
+                <div><p class="text-xs font-bold uppercase tracking-widest text-yellow-700">Ride operations</p><h1 class="mt-2 text-3xl font-semibold text-slate-900">Bookings</h1><p class="mt-2 text-sm text-slate-600">Review customer requests, update their status, and keep the ride history current.</p></div>
+                <a class="ah-btn ah-btn-primary" href="{{ route('admin.dispatch.index') }}">Open dispatch calendar →</a>
+            </div>
             @if (session('success'))<div class="border-l-4 border-emerald-700 bg-emerald-50 px-4 py-3 text-sm text-emerald-950" role="status">{{ session('success') }}</div>@endif
 
             <div class="grid gap-3 sm:grid-cols-3">
