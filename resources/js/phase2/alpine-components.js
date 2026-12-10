@@ -14,11 +14,13 @@ import * as sampleData from './sample-data';
 import { registerDriverComponents } from './driver-management';
 import { registerVehicleAssignmentComponents } from './vehicle-assignment';
 import { registerDispatchComponents } from './dispatch-dashboard';
+import { registerSafeRoutingComponents } from './safe-routing-map';
 
 export function registerPhase2Components(Alpine) {
     registerDriverComponents(Alpine);
     registerVehicleAssignmentComponents(Alpine);
     registerDispatchComponents(Alpine);
+    registerSafeRoutingComponents(Alpine);
     Alpine.data('ahDrawer', (name) => ({
         name,
         open: false,

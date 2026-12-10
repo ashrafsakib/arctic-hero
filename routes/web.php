@@ -18,6 +18,7 @@ use App\Http\Controllers\ContactController;
 use App\Http\Controllers\FleetController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RoutesController;
+use App\Http\Controllers\SafeRoutingController;
 use App\Models\Booking;
 use Illuminate\Support\Facades\Route;
 
@@ -29,6 +30,7 @@ Route::get('/contact', [ContactController::class, 'create'])->name('contact.inde
 Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:5,1')->name('contact.send');
 Route::get('/fleet', [FleetController::class, 'index'])->name('fleet.index');
 Route::get('/routes', [RoutesController::class, 'index'])->name('routes.index');
+Route::get('/safe-routing', [SafeRoutingController::class, 'index'])->name('safe-routing.index');
 Route::get('/booking', [BookingController::class, 'create'])->name('booking.create');
 Route::post('/booking', [BookingController::class, 'store'])->name('booking.store');
 Route::get('/booking/complete', [BookingController::class, 'complete'])->middleware(['auth', 'active'])->name('booking.complete');

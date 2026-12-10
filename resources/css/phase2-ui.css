@@ -824,6 +824,121 @@
     padding: 0.85rem;
 }
 
+/* ---------- Safe-Routing Map Visualization ---------- */
+
+.ah-safe-hero {
+    background: var(--ah-teal);
+    color: #ffffff;
+    padding: 7.5rem 5% 2.25rem;
+    border-bottom: 3px solid var(--ah-yellow);
+}
+
+.ah-safe-hero-inner {
+    width: min(100%, 80rem);
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+.ah-safe-hero h1 {
+    margin: 0.45rem 0 0;
+    font-family: var(--ah-font-display);
+    font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+    font-weight: 600;
+    line-height: 0.98;
+    text-transform: uppercase;
+}
+
+.ah-weather-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+}
+
+.ah-weather-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(17, 17, 15, 0.35);
+    color: #ffffff;
+    font-size: 0.75rem;
+}
+
+.ah-safe-routing-grid {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+}
+
+@media (min-width: 1080px) {
+    .ah-safe-routing-grid {
+        grid-template-columns: minmax(340px, 0.92fr) minmax(0, 1.55fr);
+    }
+}
+
+.ah-route-card {
+    display: block;
+    width: 100%;
+    padding: 1rem;
+    border: 1px solid var(--ah-border);
+    border-left: 4px solid var(--ah-border-strong);
+    background: var(--ah-surface);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.ah-route-card:hover {
+    border-color: var(--ah-obsidian);
+    background: #fcfcfb;
+}
+
+.ah-route-card.is-selected {
+    border-color: var(--ah-obsidian);
+    border-left-width: 5px;
+    background: #fffef2;
+    box-shadow: 0 6px 18px rgba(17, 17, 15, 0.08);
+}
+
+.ah-route-card.tier-low.is-selected { border-left-color: var(--ah-risk-low-bar); }
+.ah-route-card.tier-moderate.is-selected { border-left-color: var(--ah-risk-moderate-bar); }
+.ah-route-card.tier-elevated.is-selected { border-left-color: var(--ah-risk-elevated-bar); }
+.ah-route-card.tier-high.is-selected { border-left-color: var(--ah-risk-high-bar); }
+
+.ah-segment-grid {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+@media (min-width: 768px) {
+    .ah-segment-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.ah-segment-card {
+    display: block;
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--ah-border);
+    background: var(--ah-surface);
+    text-align: left;
+    cursor: pointer;
+}
+
+.ah-segment-card:hover,
+.ah-segment-card.is-focused {
+    border-color: var(--ah-obsidian);
+    background: #fffef2;
+}
+
 /* ---------- Reduced Motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {

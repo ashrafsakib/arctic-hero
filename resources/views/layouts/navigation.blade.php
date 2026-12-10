@@ -14,7 +14,7 @@
                 <a class="{{ request()->routeIs('admin.drivers.*') ? 'is-active' : '' }}" href="{{ route('admin.drivers.index') }}">Drivers</a>
                 <a class="{{ request()->routeIs('admin.dispatch.*') ? 'is-active' : '' }}" href="{{ route('admin.dispatch.index') }}">Dispatch</a>
             @else
-                <a class="{{ request()->routeIs('dashboard') ? 'is-active' : '' }}" href="{{ route('dashboard') }}">Dashboard</a><a href="{{ route('booking.create') }}">Book a ride</a><a href="{{ url('/#services') }}">Services</a><a href="{{ route('fleet.index') }}">Our fleet</a><a href="{{ route('routes.index') }}">Oulu routes</a>
+                <a class="{{ request()->routeIs('dashboard') ? 'is-active' : '' }}" href="{{ route('dashboard') }}">Dashboard</a><a href="{{ route('booking.create') }}">Book a ride</a><a href="{{ url('/#services') }}">Services</a><a href="{{ route('fleet.index') }}">Our fleet</a><a href="{{ route('routes.index') }}">Oulu routes</a><a class="{{ request()->routeIs('safe-routing.*') ? 'is-active' : '' }}" href="{{ route('safe-routing.index') }}">Safe routing</a>
             @endif
         </div>
         <div class="customer-nav-actions">
