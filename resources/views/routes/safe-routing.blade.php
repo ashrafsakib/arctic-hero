@@ -226,7 +226,13 @@
                                     </div>
 
                                     <div class="mt-3 flex items-center justify-between border-t border-slate-200 pt-2.5" x-show="selectedRouteId === route.id">
-                                        <span class="text-xs font-semibold text-emerald-800">Shown on map</span>
+                                        <button
+                                            type="button"
+                                            class="text-xs font-semibold text-slate-800 underline underline-offset-4 hover:text-slate-950"
+                                            @click.stop="openRiskExplain(route.id)"
+                                        >
+                                            Explain risk score
+                                        </button>
                                         <a
                                             class="ah-btn ah-btn-primary px-3 py-1.5 text-xs"
                                             :href="bookingUrlForRoute(route)"
@@ -330,6 +336,8 @@
                         </x-ui.card>
                     </div>
                 </div>
+
+                @include('routes.partials.route-comparison')
             </div>
         </div>
 

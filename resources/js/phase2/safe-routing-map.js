@@ -111,6 +111,12 @@ function synthesizeCorridorRoutes(origin, destination, timeWindow, preference) {
             risk_score: riskScore,
             risk_level: getRiskTier(riskScore).key,
             confidence_pct: spec.confidence_pct,
+            risk_breakdown: {
+                road_surface: Math.min(96, Math.max(8, riskScore + 5)),
+                lighting_visibility: Math.min(96, Math.max(6, riskScore + (timeWindow === 'night' ? 10 : -4))),
+                traffic_conflicts: Math.min(96, Math.max(10, riskScore - 3)),
+                historical_incidents: Math.min(96, Math.max(8, riskScore + 2)),
+            },
             summary: spec.summary,
             factors: spec.factors,
             segments: [
@@ -178,6 +184,15 @@ export function registerSafeRoutingComponents(Alpine) {
         routes: initialPayload.routes || [],
         selectedRouteId: initialPayload.routes?.[0]?.id || null,
         focusedSegmentId: null,
+        comparisonChartMode: 'overall',
+        explainedRouteId: null,
+
+        riskDimensions: [
+            { key: 'road_surface', label: 'Road surface & winter traction' },
+            { key: 'lighting_visibility', label: 'Lighting & visibility' },
+            { key: 'traffic_conflicts', label: 'Traffic & intersection conflicts' },
+            { key: 'historical_incidents', label: 'Historical winter incidents' },
+        ],
 
         layers: {
             alternatives: true,
@@ -230,6 +245,77 @@ export function registerSafeRoutingComponents(Alpine) {
 
         get selectedRoute() {
             return this.routes.find((r) => r.id === this.selectedRouteId) || this.routes[0] || null;
+        },
+
+        get explainedRoute() {
+            return this.routes.find((r) => r.id === this.explainedRouteId) || this.selectedRoute;
+        },
+
+        get safestRoute() {
+            if (!this.routes.length) return null;
+            return [...this.routes].sort((a, b) => a.risk_score - b.risk_score)[0];
+        },
+
+        get fastestRoute() {
+            if (!this.routes.length) return null;
+            return [...this.routes].sort((a, b) => a.duration_min - b.duration_min)[0];
+        },
+
+        get cheapestRoute() {
+            if (!this.routes.length) return null;
+            return [...this.routes].sort((a, b) => a.estimated_fare - b.estimated_fare)[0];
+        },
+
+        get maxDurationMin() {
+            return Math.max(1, ...this.routes.map((r) => Number(r.duration_min) || 0));
+        },
+
+        get tradeoffSummary() {
+            if (!this.safestRoute || !this.fastestRoute) return null;
+            const riskSaved = Math.max(0, this.fastestRoute.risk_score - this.safestRoute.risk_score);
+            const riskReductionPct = this.fastestRoute.risk_score > 0
+                ? Math.round((riskSaved / this.fastestRoute.risk_score) * 100)
+                : 0;
+            const extraMin = Math.max(0, this.safestRoute.duration_min - this.fastestRoute.duration_min);
+            const fareDiff = Number((this.safestRoute.estimated_fare - this.fastestRoute.estimated_fare).toFixed(2));
+            return { riskSaved, riskReductionPct, extraMin, fareDiff };
+        },
+
+        get peakSegmentInfo() {
+            let peak = null;
+            this.routes.forEach((route) => {
+                (route.segments || []).forEach((seg) => {
+                    if (!peak || seg.risk_score > peak.risk_score) {
+                        peak = { ...seg, routeName: route.name, routeId: route.id };
+                    }
+                });
+            });
+            return peak;
+        },
+
+        routeBreakdownValue(route, key) {
+            return Number(route?.risk_breakdown?.[key] ?? route?.risk_score ?? 0);
+        },
+
+        timeDeltaLabel(route) {
+            if (!this.fastestRoute) return '';
+            const diff = Number(route.duration_min) - Number(this.fastestRoute.duration_min);
+            return diff <= 0 ? 'Fastest' : `+${diff} min`;
+        },
+
+        fareDeltaLabel(route) {
+            if (!this.cheapestRoute) return '';
+            const diff = Number(route.estimated_fare) - Number(this.cheapestRoute.estimated_fare);
+            return diff <= 0.01 ? 'Lowest fare' : `+€${diff.toFixed(2)}`;
+        },
+
+        openRiskExplain(routeId) {
+            const match = this.routes.find((r) => r.id === routeId) || this.selectedRoute;
+            if (!match) return;
+            this.explainedRouteId = match.id;
+            window.ArcticHeroUI.openDrawer('route-risk-explain', {
+                title: `Risk profile · ${match.tag}`,
+            });
         },
 
         findLocationByName(name) {

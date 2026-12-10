@@ -939,6 +939,50 @@
     background: #fffef2;
 }
 
+/* ---------- Route Comparison & Risk Visualization ---------- */
+
+.ah-compare-strip {
+    display: grid;
+    gap: 0.875rem;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+@media (min-width: 768px) {
+    .ah-compare-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.ah-compare-highlight {
+    padding: 1rem 1.15rem;
+    border: 1px solid var(--ah-border);
+    border-top: 3px solid var(--ah-obsidian);
+    background: var(--ah-surface);
+}
+
+.ah-compare-highlight.is-accent {
+    border-top-color: var(--ah-risk-low-bar);
+    background: #f7fdf9;
+}
+
+.ah-compare-col-active {
+    background: #fffef2;
+}
+
+.ah-factor-bar-row {
+    display: grid;
+    grid-template-columns: minmax(110px, 0.9fr) minmax(0, 1.4fr) 3rem;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.ah-tradeoff-track {
+    height: 0.65rem;
+    width: 100%;
+    background: #e2e8f0;
+    overflow: hidden;
+}
+
 /* ---------- Reduced Motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
