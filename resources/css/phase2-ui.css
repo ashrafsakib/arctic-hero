@@ -1,0 +1,736 @@
+/*
+ * Arctic Hero Phase 2 — UI Architecture & Design System Tokens
+ * Owner: Mahmudul Hasan (Frontend / UI development)
+ * Aligned with Arctic Hero's existing obsidian/yellow/arctic-teal design language.
+ */
+
+:root {
+    /* Core Brand & Surface Tokens */
+    --ah-obsidian: #11110f;
+    --ah-obsidian-soft: #22221f;
+    --ah-teal: #18313a;
+    --ah-teal-dark: #10232a;
+    --ah-yellow: #f5df00;
+    --ah-yellow-hover: #fff078;
+    --ah-yellow-muted: #726900;
+    --ah-yellow-underline: #b9aa00;
+
+    --ah-bg: #f1f1ef;
+    --ah-surface: #ffffff;
+    --ah-surface-subtle: #f8fafc;
+    --ah-border: #deded8;
+    --ah-border-strong: #cbd5e1;
+
+    --ah-ink: #171714;
+    --ah-ink-secondary: #475569;
+    --ah-ink-muted: #696962;
+
+    /* Semantic Operational States */
+    --ah-success-bg: #ecfdf5;
+    --ah-success-fg: #065f46;
+    --ah-success-border: #047857;
+
+    --ah-warning-bg: #fffbeb;
+    --ah-warning-fg: #92400e;
+    --ah-warning-border: #b45309;
+
+    --ah-danger-bg: #fef2f2;
+    --ah-danger-fg: #991b1b;
+    --ah-danger-border: #b91c1c;
+
+    --ah-info-bg: #f0f9ff;
+    --ah-info-fg: #075985;
+    --ah-info-border: #0369a1;
+
+    /* ML Safe-Routing Risk Scale (WCAG AA contrast pairs) */
+    --ah-risk-low-bg: #dcfce7;
+    --ah-risk-low-fg: #14532d;
+    --ah-risk-low-bar: #16a34a;
+
+    --ah-risk-moderate-bg: #fef3c7;
+    --ah-risk-moderate-fg: #78350f;
+    --ah-risk-moderate-bar: #d97706;
+
+    --ah-risk-elevated-bg: #ffedd5;
+    --ah-risk-elevated-fg: #9a3412;
+    --ah-risk-elevated-bar: #ea580c;
+
+    --ah-risk-high-bg: #fee2e2;
+    --ah-risk-high-fg: #7f1d1d;
+    --ah-risk-high-bar: #dc2626;
+
+    /* Typography & Spacing */
+    --ah-font-display: 'Barlow Condensed', 'Manrope', sans-serif;
+    --ah-font-sans: 'DM Sans', 'Manrope', sans-serif;
+    --ah-font-mono: 'DM Mono', ui-monospace, SFMono-Regular, monospace;
+
+    --ah-radius-none: 0px;
+    --ah-radius-sm: 4px;
+    --ah-radius-md: 8px;
+
+    --ah-shadow-card: 0 1px 2px rgba(17, 17, 15, 0.04);
+    --ah-shadow-drawer: -12px 0 36px rgba(17, 17, 15, 0.18);
+    --ah-shadow-toast: 0 12px 28px rgba(17, 17, 15, 0.16);
+}
+
+/* ---------- Page Header & Layout Shell ---------- */
+
+.ah-page {
+    min-width: 0;
+    padding: 2rem 0 3rem;
+}
+
+.ah-container {
+    width: 100%;
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+@media (min-width: 640px) {
+    .ah-container {
+        padding: 0 1.5rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .ah-container {
+        padding: 0 2rem;
+    }
+}
+
+.ah-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.ah-page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.25rem;
+}
+
+.ah-eyebrow {
+    margin: 0;
+    color: var(--ah-yellow-muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.ah-page-title {
+    margin: 0.45rem 0 0;
+    color: var(--ah-ink);
+    font-size: clamp(1.75rem, 2.5vw, 2rem);
+    font-weight: 600;
+    line-height: 1.15;
+}
+
+.ah-page-subtitle {
+    margin: 0.45rem 0 0;
+    max-width: 44rem;
+    color: var(--ah-ink-secondary);
+    font-size: 0.875rem;
+    line-height: 1.55;
+}
+
+.ah-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 0.6rem;
+    color: var(--ah-ink-muted);
+    font-size: 0.75rem;
+}
+
+.ah-breadcrumb a {
+    color: var(--ah-ink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--ah-yellow-underline);
+    text-underline-offset: 3px;
+}
+
+.ah-header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* ---------- Buttons ---------- */
+
+.ah-btn {
+    display: inline-flex;
+    min-height: 2.5rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid transparent;
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.ah-btn-primary {
+    background: var(--ah-yellow);
+    color: var(--ah-obsidian);
+}
+
+.ah-btn-primary:hover {
+    background: var(--ah-yellow-hover);
+}
+
+.ah-btn-dark {
+    background: var(--ah-obsidian);
+    color: #ffffff;
+}
+
+.ah-btn-dark:hover {
+    background: #2b2b27;
+}
+
+.ah-btn-secondary {
+    border-color: var(--ah-border-strong);
+    background: var(--ah-surface);
+    color: var(--ah-ink);
+}
+
+.ah-btn-secondary:hover {
+    border-color: var(--ah-obsidian);
+    background: var(--ah-surface-subtle);
+}
+
+/* ---------- KPI Strip & Cards ---------- */
+
+.ah-kpi-grid {
+    display: grid;
+    gap: 0.875rem;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+@media (min-width: 640px) {
+    .ah-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1024px) {
+    .ah-kpi-grid.ah-kpi-cols-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .ah-kpi-grid.ah-kpi-cols-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+.ah-kpi-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 1.15rem 1.25rem;
+    border: 1px solid var(--ah-border);
+    background: var(--ah-surface);
+    box-shadow: var(--ah-shadow-card);
+}
+
+.ah-kpi-label {
+    margin: 0;
+    color: var(--ah-ink-secondary);
+    font-size: 0.8125rem;
+    font-weight: 500;
+}
+
+.ah-kpi-value-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.ah-kpi-value {
+    margin: 0;
+    color: var(--ah-ink);
+    font-size: 1.875rem;
+    font-weight: 700;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+.ah-kpi-value.tone-success { color: var(--ah-success-fg); }
+.ah-kpi-value.tone-warning { color: var(--ah-warning-fg); }
+.ah-kpi-value.tone-danger { color: var(--ah-danger-fg); }
+.ah-kpi-value.tone-info { color: var(--ah-info-fg); }
+
+.ah-kpi-meta {
+    margin: 0;
+    color: var(--ah-ink-muted);
+    font-size: 0.75rem;
+}
+
+.ah-kpi-link {
+    margin-top: 0.35rem;
+    width: fit-content;
+    color: var(--ah-ink);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--ah-yellow-underline);
+    text-underline-offset: 4px;
+}
+
+/* ---------- Card Container ---------- */
+
+.ah-card {
+    border: 1px solid var(--ah-border);
+    background: var(--ah-surface);
+    box-shadow: var(--ah-shadow-card);
+}
+
+.ah-card-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--ah-border);
+}
+
+.ah-card-title {
+    margin: 0;
+    color: var(--ah-ink);
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.ah-card-subtitle {
+    margin: 0.2rem 0 0;
+    color: var(--ah-ink-secondary);
+    font-size: 0.8125rem;
+}
+
+.ah-card-body {
+    padding: 1.25rem;
+}
+
+.ah-card-body-flush {
+    padding: 0;
+}
+
+/* ---------- Status & Risk Badges ---------- */
+
+.ah-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.2rem 0.55rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+.ah-badge-dot {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 9999px;
+    background: currentColor;
+    flex: 0 0 auto;
+}
+
+.ah-badge-neutral { background: #f1f5f9; color: #334155; }
+.ah-badge-success { background: var(--ah-success-bg); color: var(--ah-success-fg); }
+.ah-badge-warning { background: var(--ah-warning-bg); color: var(--ah-warning-fg); }
+.ah-badge-danger { background: var(--ah-danger-bg); color: var(--ah-danger-fg); }
+.ah-badge-info { background: var(--ah-info-bg); color: var(--ah-info-fg); }
+
+.ah-badge-risk-low { background: var(--ah-risk-low-bg); color: var(--ah-risk-low-fg); }
+.ah-badge-risk-moderate { background: var(--ah-risk-moderate-bg); color: var(--ah-risk-moderate-fg); }
+.ah-badge-risk-elevated { background: var(--ah-risk-elevated-bg); color: var(--ah-risk-elevated-fg); }
+.ah-badge-risk-high { background: var(--ah-risk-high-bg); color: var(--ah-risk-high-fg); }
+
+/* ---------- ML Route Risk Meter ---------- */
+
+.ah-risk-meter {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-width: 10rem;
+}
+
+.ah-risk-meter-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+}
+
+.ah-risk-score {
+    font-family: var(--ah-font-mono);
+    font-weight: 600;
+    color: var(--ah-ink);
+}
+
+.ah-risk-track {
+    height: 0.5rem;
+    width: 100%;
+    overflow: hidden;
+    background: #e2e8f0;
+}
+
+.ah-risk-fill {
+    height: 100%;
+    transition: width 0.25s ease;
+}
+
+.ah-risk-fill.tier-low { background: var(--ah-risk-low-bar); }
+.ah-risk-fill.tier-moderate { background: var(--ah-risk-moderate-bar); }
+.ah-risk-fill.tier-elevated { background: var(--ah-risk-elevated-bar); }
+.ah-risk-fill.tier-high { background: var(--ah-risk-high-bar); }
+
+.ah-risk-disclaimer {
+    margin: 0;
+    color: var(--ah-ink-muted);
+    font-size: 0.6875rem;
+    line-height: 1.4;
+}
+
+/* ---------- Filter Bar & Data Table ---------- */
+
+.ah-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--ah-border);
+    background: var(--ah-surface);
+}
+
+.ah-table-region {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.ah-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.875rem;
+}
+
+.ah-table thead {
+    background: var(--ah-surface-subtle);
+    color: var(--ah-ink-secondary);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.ah-table th {
+    padding: 0.75rem 1rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.ah-table td {
+    padding: 0.9rem 1rem;
+    border-top: 1px solid #f1f5f9;
+    vertical-align: middle;
+}
+
+.ah-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* ---------- Tabs ---------- */
+
+.ah-tablist {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    border-bottom: 1px solid var(--ah-border);
+    background: var(--ah-surface);
+    padding: 0 1rem;
+}
+
+.ah-tab {
+    position: relative;
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.9rem;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    background: transparent;
+    color: var(--ah-ink-secondary);
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ah-tab:hover {
+    color: var(--ah-ink);
+}
+
+.ah-tab[aria-selected="true"] {
+    border-bottom-color: var(--ah-obsidian);
+    color: var(--ah-ink);
+}
+
+.ah-tab-count {
+    padding: 0.1rem 0.45rem;
+    background: #f1f5f9;
+    color: var(--ah-ink-secondary);
+    font-family: var(--ah-font-mono);
+    font-size: 0.7rem;
+}
+
+/* ---------- Slide-Over Drawer ---------- */
+
+.ah-drawer-root {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.ah-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(17, 17, 15, 0.52);
+}
+
+.ah-drawer-panel {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    width: 100%;
+    max-width: 34rem;
+    height: 100%;
+    flex-direction: column;
+    background: var(--ah-surface);
+    box-shadow: var(--ah-shadow-drawer);
+}
+
+.ah-drawer-panel.size-lg {
+    max-width: 44rem;
+}
+
+.ah-drawer-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--ah-border);
+    background: var(--ah-obsidian);
+    color: #ffffff;
+}
+
+.ah-drawer-header .ah-eyebrow {
+    color: var(--ah-yellow);
+}
+
+.ah-drawer-title {
+    margin: 0.35rem 0 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.ah-drawer-close {
+    display: inline-grid;
+    width: 2.25rem;
+    height: 2.25rem;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: transparent;
+    color: #ffffff;
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.ah-drawer-close:hover {
+    border-color: var(--ah-yellow);
+    color: var(--ah-yellow);
+}
+
+.ah-drawer-body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 1.5rem;
+}
+
+.ah-drawer-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--ah-border);
+    background: var(--ah-surface-subtle);
+}
+
+/* ---------- Alerts & Empty States ---------- */
+
+.ah-alert {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    border-left: 4px solid var(--ah-info-border);
+    background: var(--ah-info-bg);
+    color: var(--ah-info-fg);
+    font-size: 0.875rem;
+}
+
+.ah-alert.tone-success {
+    border-left-color: var(--ah-success-border);
+    background: var(--ah-success-bg);
+    color: var(--ah-success-fg);
+}
+
+.ah-alert.tone-warning {
+    border-left-color: var(--ah-warning-border);
+    background: var(--ah-warning-bg);
+    color: var(--ah-warning-fg);
+}
+
+.ah-alert.tone-danger {
+    border-left-color: var(--ah-danger-border);
+    background: var(--ah-danger-bg);
+    color: var(--ah-danger-fg);
+}
+
+.ah-empty-state {
+    padding: 2.75rem 1.5rem;
+    text-align: center;
+}
+
+.ah-empty-mark {
+    display: inline-grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    margin-bottom: 0.85rem;
+    border: 1px solid var(--ah-yellow-underline);
+    border-radius: 9999px;
+    color: var(--ah-yellow-muted);
+    font-family: var(--ah-font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+/* ---------- Map Visualization Shell ---------- */
+
+.ah-map-shell {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--ah-border);
+    background: var(--ah-surface);
+}
+
+.ah-map-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.85rem 1.15rem;
+    border-bottom: 1px solid var(--ah-border);
+    background: var(--ah-teal);
+    color: #ffffff;
+}
+
+.ah-map-viewport {
+    position: relative;
+    width: 100%;
+    min-height: 26rem;
+    background: #dce5e3;
+}
+
+.ah-map-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 1.15rem;
+    border-top: 1px solid var(--ah-border);
+    background: var(--ah-surface-subtle);
+    font-size: 0.75rem;
+    color: var(--ah-ink-secondary);
+}
+
+.ah-map-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem;
+}
+
+.ah-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-weight: 600;
+}
+
+.ah-legend-swatch {
+    width: 0.85rem;
+    height: 0.35rem;
+    display: inline-block;
+}
+
+/* ---------- Toast Notification Stack ---------- */
+
+.ah-toast-stack {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 70;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    max-width: 24rem;
+}
+
+.ah-toast {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    border-left: 4px solid var(--ah-yellow);
+    background: var(--ah-obsidian);
+    color: #ffffff;
+    box-shadow: var(--ah-shadow-toast);
+    font-size: 0.8125rem;
+}
+
+/* ---------- Reduced Motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .ah-btn,
+    .ah-risk-fill {
+        transition: none;
+    }
+}

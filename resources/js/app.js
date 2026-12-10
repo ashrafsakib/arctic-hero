@@ -6,10 +6,13 @@ import '../css/booking.css';
 import '../css/fleet-page.css';
 import '../css/contact-page.css';
 import '../css/routes-page.css';
+import '../css/phase2-ui.css';
 
 import Alpine from 'alpinejs';
+import { registerPhase2Components } from './phase2/alpine-components';
 
 window.Alpine = Alpine;
+registerPhase2Components(Alpine);
 
 Alpine.start();
 

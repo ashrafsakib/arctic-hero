@@ -40,6 +40,7 @@
                 @endisset
                 <main id="main-content" tabindex="-1">{{ $slot }}</main>
             @endif
+            <x-ui.toast-stack />
         </div>
     </body>
 </html>
