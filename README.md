@@ -121,3 +121,11 @@ The public route explorer uses Leaflet and OpenStreetMap with active location re
 - Run `php artisan optimize` during deployment and never use demo credentials in production.
 
 See [docs/customer-guide.md](docs/customer-guide.md) for customer instructions and a local demo walkthrough. See [docs/operations.md](docs/operations.md) for environment setup, release steps, backups, account management, mail monitoring, and common troubleshooting.
+
+## Phase 2 Modules & Documentation
+
+Phase 2 extends Arctic Hero with driver & compliance document management (`/admin/drivers`), vehicle assignments & maintenance (`/admin/fleet/assignments`), booking calendar & conflict-aware dispatch (`/admin/dispatch`), ML safe-routing map & comparison (`/safe-routing`), multi-stop tourist journey planning (`/journey-planner`), business analytics & CSV reporting (`/admin/analytics`), and customer ride notifications & reminders (`/my/notifications`).
+
+- Frontend UI architecture, Blade components & API contracts: [docs/phase2-frontend-ui-guide.md](docs/phase2-frontend-ui-guide.md)
+- Backend architecture, REST API reference, OSRM/ML integration & deployment: [docs/phase2-backend-deployment-guide.md](docs/phase2-backend-deployment-guide.md)
+- Demo seeding for Phase 2 fleet/driver data: `php artisan db:seed --class=Phase2Seeder`
