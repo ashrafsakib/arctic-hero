@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AnalyticsController;
+use App\Http\Controllers\Admin\Api\DispatchApiController;
 use App\Http\Controllers\Admin\Api\DriverApiController;
 use App\Http\Controllers\Admin\Api\FleetOperationsApiController;
 use App\Http\Controllers\Admin\BookingController as AdminBookingController;
@@ -108,6 +109,10 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
         Route::delete('/vehicles/{vehicle}/assignments', [FleetOperationsApiController::class, 'unassign'])->name('vehicles.assignments.destroy');
         Route::post('/vehicles/{vehicle}/maintenance', [FleetOperationsApiController::class, 'storeMaintenance'])->name('vehicles.maintenance.store');
         Route::patch('/maintenance/{maintenanceLog}', [FleetOperationsApiController::class, 'updateMaintenance'])->name('maintenance.update');
+
+        Route::get('/dispatch', [DispatchApiController::class, 'index'])->name('dispatch.index');
+        Route::patch('/dispatch/{booking}', [DispatchApiController::class, 'update'])->name('dispatch.update');
+        Route::post('/dispatch/{booking}/check-conflicts', [DispatchApiController::class, 'checkConflicts'])->name('dispatch.check-conflicts');
     });
 });
 
