@@ -71,6 +71,7 @@
                             type="button"
                             class="ah-btn text-xs"
                             :class="viewMode === 'day' ? 'ah-btn-dark' : 'ah-btn-secondary'"
+                            :aria-pressed="(viewMode === 'day').toString()"
                             @click="viewMode = 'day'"
                         >
                             Day timeline
@@ -79,6 +80,7 @@
                             type="button"
                             class="ah-btn text-xs"
                             :class="viewMode === 'week' ? 'ah-btn-dark' : 'ah-btn-secondary'"
+                            :aria-pressed="(viewMode === 'week').toString()"
                             @click="viewMode = 'week'"
                         >
                             Week calendar
@@ -87,6 +89,7 @@
                             type="button"
                             class="ah-btn text-xs"
                             :class="viewMode === 'board' ? 'ah-btn-dark' : 'ah-btn-secondary'"
+                            :aria-pressed="(viewMode === 'board').toString()"
                             @click="viewMode = 'board'"
                         >
                             Dispatch board

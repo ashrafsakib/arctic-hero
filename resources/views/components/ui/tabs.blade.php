@@ -16,9 +16,12 @@
                 role="tab"
                 class="ah-tab"
                 id="tab-{{ $tab['id'] }}"
+                data-tab-id="{{ $tab['id'] }}"
+                :tabindex="activeTab === '{{ $tab['id'] }}' ? 0 : -1"
                 :aria-selected="(activeTab === '{{ $tab['id'] }}').toString()"
                 aria-controls="panel-{{ $tab['id'] }}"
                 @click="select('{{ $tab['id'] }}')"
+                @keydown="handleTabKeydown($event)"
             >
                 <span>{{ $tab['label'] }}</span>
                 @if (isset($tab['count']))

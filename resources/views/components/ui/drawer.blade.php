@@ -12,6 +12,7 @@
     x-on:open-drawer.window="handleOpen($event.detail)"
     x-on:close-drawer.window="handleClose($event.detail)"
     x-on:keydown.escape.window="if (open) close()"
+    x-on:keydown.tab="trapFocus($event)"
     class="ah-drawer-root"
     role="dialog"
     aria-modal="true"

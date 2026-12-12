@@ -174,7 +174,7 @@
 
                         {{-- Alternative Route Selector Cards --}}
                         <div class="space-y-3" aria-label="Alternative safe routes">
-                            <div class="flex items-center justify-between px-1">
+                            <div class="flex items-center justify-between px-1" aria-live="polite">
                                 <h2 class="text-sm font-bold uppercase tracking-wider text-slate-700">Evaluated routes (<span x-text="routes.length"></span>)</h2>
                                 <span class="font-mono text-xs text-slate-500" x-text="modelVersion"></span>
                             </div>

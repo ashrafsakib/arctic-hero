@@ -299,7 +299,7 @@
                         </x-ui.map-shell>
 
                         {{-- Live Journey Metrics & Transparent Multi-Stop Fare Breakdown --}}
-                        <x-ui.card eyebrow="Journey summary &amp; fare estimate" title="Estimated multi-stop charter">
+                        <x-ui.card eyebrow="Journey summary &amp; fare estimate" title="Estimated multi-stop charter" aria-live="polite">
                             <div class="grid gap-3 sm:grid-cols-4">
                                 <div class="border border-slate-200 bg-slate-50 p-3">
                                     <span class="block text-xs text-slate-500">Total distance</span>

@@ -36,6 +36,7 @@
                                     type="button"
                                     class="border px-2.5 py-1 text-xs font-semibold"
                                     :class="activeFilter === tab.key ? 'border-slate-900 bg-slate-900 text-yellow-300' : 'border-slate-300 bg-white text-slate-700 hover:border-slate-900'"
+                                    :aria-pressed="(activeFilter === tab.key).toString()"
                                     @click="activeFilter = tab.key"
                                     x-text="tab.label"
                                 ></button>

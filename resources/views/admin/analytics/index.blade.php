@@ -36,9 +36,9 @@
             <section class="ah-card p-4">
                 <div class="flex flex-wrap items-center justify-between gap-4">
                     <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Analytics time range">
-                        <button type="button" class="ah-btn text-xs" :class="range === '7d' ? 'ah-btn-dark' : 'ah-btn-secondary'" @click="setRange('7d')">Last 7 days</button>
-                        <button type="button" class="ah-btn text-xs" :class="range === '30d' ? 'ah-btn-dark' : 'ah-btn-secondary'" @click="setRange('30d')">Last 30 days</button>
-                        <button type="button" class="ah-btn text-xs" :class="range === '90d' ? 'ah-btn-dark' : 'ah-btn-secondary'" @click="setRange('90d')">Last 90 days</button>
+                        <button type="button" class="ah-btn text-xs" :class="range === '7d' ? 'ah-btn-dark' : 'ah-btn-secondary'" :aria-pressed="(range === '7d').toString()" @click="setRange('7d')">Last 7 days</button>
+                        <button type="button" class="ah-btn text-xs" :class="range === '30d' ? 'ah-btn-dark' : 'ah-btn-secondary'" :aria-pressed="(range === '30d').toString()" @click="setRange('30d')">Last 30 days</button>
+                        <button type="button" class="ah-btn text-xs" :class="range === '90d' ? 'ah-btn-dark' : 'ah-btn-secondary'" :aria-pressed="(range === '90d').toString()" @click="setRange('90d')">Last 90 days</button>
                     </div>
 
                     <div class="flex flex-wrap items-center gap-3 text-xs text-slate-600">
@@ -102,7 +102,7 @@
                     </x-slot:actions>
 
                     {{-- Interactive Inspection Banner --}}
-                    <div class="mb-4 flex flex-wrap items-center justify-between gap-3 border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs">
+                    <div class="mb-4 flex flex-wrap items-center justify-between gap-3 border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs" aria-live="polite">
                         <div class="flex flex-wrap items-center gap-3">
                             <strong class="font-mono text-slate-900" x-text="inspectedPoint?.date"></strong>
                             <span>Revenue: <strong class="font-mono text-slate-900" x-text="formatCurrency(inspectedPoint?.revenue)"></strong></span>

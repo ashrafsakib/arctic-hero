@@ -1158,6 +1158,149 @@
     background: #fff9b8;
 }
 
+/* ---------- Responsive Polish, Touch Targets, High Contrast & Print ---------- */
+
+.ah-table-region:focus-visible {
+    outline: 2px solid var(--ah-yellow-underline);
+    outline-offset: -2px;
+}
+
+.ah-route-card:focus-visible,
+.ah-segment-card:focus-visible,
+.ah-calendar-chip:focus-visible,
+.ah-tab:focus-visible,
+.ah-btn:focus-visible,
+.ah-bell-btn:focus-visible,
+.ah-quick-place-chip:focus-visible {
+    outline: 2px solid var(--ah-yellow-underline);
+    outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+    .ah-safe-hero {
+        padding: 6.75rem 4% 1.75rem;
+    }
+
+    .ah-map-viewport,
+    .ah-map-viewport > div {
+        min-height: 20rem !important;
+    }
+
+    .ah-drawer-panel {
+        max-width: 100%;
+    }
+
+    .ah-drawer-header,
+    .ah-drawer-body,
+    .ah-drawer-footer {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .ah-bell-popover {
+        position: fixed;
+        top: 4.75rem;
+        right: 0.75rem;
+        left: 0.75rem;
+        width: auto;
+    }
+
+    .ah-toast-stack {
+        left: 0.75rem;
+        right: 0.75rem;
+        bottom: 0.75rem;
+        max-width: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .ah-page {
+        padding: 1.25rem 0 2.5rem;
+    }
+
+    .ah-card-header,
+    .ah-card-body,
+    .ah-filter-bar {
+        padding-left: 0.9rem;
+        padding-right: 0.9rem;
+    }
+
+    .ah-header-actions {
+        width: 100%;
+    }
+
+    .ah-header-actions > .ah-btn {
+        flex: 1 1 auto;
+    }
+
+    .ah-factor-bar-row {
+        grid-template-columns: minmax(0, 1fr) 2.5rem;
+    }
+
+    .ah-factor-bar-row > .ah-risk-track {
+        grid-column: 1 / -1;
+        order: 3;
+    }
+}
+
+@media (pointer: coarse) {
+    .ah-btn,
+    .ah-tab,
+    .ah-bell-btn,
+    .ah-quick-place-chip,
+    .ah-calendar-chip {
+        min-height: 2.75rem;
+    }
+}
+
+@media (forced-colors: active) {
+    .ah-badge,
+    .ah-card,
+    .ah-kpi-card,
+    .ah-route-card,
+    .ah-risk-track,
+    .ah-tradeoff-track {
+        border: 1px solid CanvasText;
+    }
+
+    .ah-risk-fill,
+    .ah-stacked-seg {
+        background: Highlight !important;
+    }
+
+    .ah-route-card.is-selected,
+    .ah-tab[aria-selected="true"] {
+        outline: 2px solid Highlight;
+    }
+}
+
+@media print {
+    .admin-sidebar,
+    .customer-nav,
+    .site-header,
+    .site-footer,
+    .ah-toast-stack,
+    .ah-header-actions,
+    .ah-bell-wrap,
+    .ah-drawer-root {
+        display: none !important;
+    }
+
+    .admin-shell {
+        display: block !important;
+    }
+
+    .ah-page {
+        padding: 0 !important;
+    }
+
+    .ah-card,
+    .ah-kpi-card {
+        break-inside: avoid;
+        box-shadow: none !important;
+    }
+}
+
 /* ---------- Reduced Motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
