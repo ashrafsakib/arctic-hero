@@ -41,7 +41,10 @@
                                     <div class="dashboard-route">
                                         <p><a href="{{ route('bookings.show', $booking) }}">{{ $booking->pickup_address }} <span>→</span> {{ $booking->destination_address }}</a></p>
                                         <span>{{ \Illuminate\Support\Carbon::parse($booking->booking_time)->format('g:i A') }} · {{ $booking->vehicleType->name }}</span>
-                                        <a class="dashboard-detail-link" href="{{ route('bookings.show', $booking) }}">View details · {{ $booking->booking_code }} <span aria-hidden="true">↗</span></a>
+                                        <div class="flex flex-wrap items-center gap-3">
+                                            <a class="dashboard-detail-link" href="{{ route('bookings.show', $booking) }}">View details · {{ $booking->booking_code }} <span aria-hidden="true">↗</span></a>
+                                            <a class="dashboard-detail-link" href="{{ route('booking.create', ['pickup_address' => $booking->pickup_address, 'destination_address' => $booking->destination_address]) }}">Re-book route <span aria-hidden="true">↻</span></a>
+                                        </div>
                                     </div>
                                     <div class="dashboard-booking-meta">
                                         <span class="dashboard-status" data-status="{{ $booking->status }}">{{ \Illuminate\Support\Str::headline($booking->status) }}</span>
@@ -62,6 +65,9 @@
                         <div><dt>Phone</dt><dd>{{ $user->phone ?: 'Add a phone number' }}</dd></div>
                     </dl>
                     <a class="dashboard-account-link" href="{{ route('profile.edit') }}">Manage your profile <span>↗</span></a>
+                    <a class="dashboard-account-link" href="{{ route('notifications.index') }}">Ride alerts &amp; reminders <span>↗</span></a>
+                    <a class="dashboard-account-link" href="{{ route('safe-routing.index') }}">Safe-routing map <span>↗</span></a>
+                    <a class="dashboard-account-link" href="{{ route('journey-planner.index') }}">Multi-stop journey planner <span>↗</span></a>
                     <div class="dashboard-help"><span>Need help with a ride?</span><a href="tel:{{ config('company.phone') }}">{{ config('company.phone') }}</a></div>
                 </aside>
             </div>

@@ -18,6 +18,7 @@ use App\Http\Controllers\BookingController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\FleetController;
 use App\Http\Controllers\JourneyPlannerController;
+use App\Http\Controllers\NotificationCenterController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RoutesController;
 use App\Http\Controllers\SafeRoutingController;
@@ -41,6 +42,7 @@ Route::get('/booking/{booking}/confirmation', [BookingController::class, 'confir
 Route::get('/my/bookings/{booking}', [BookingController::class, 'show'])->middleware(['auth', 'active'])->name('bookings.show');
 Route::post('/my/bookings/{booking}/cancellation', [BookingController::class, 'requestCancellation'])->middleware(['auth', 'active'])->name('bookings.cancellation.store');
 Route::post('/my/bookings/{booking}/review', [BookingController::class, 'storeReview'])->middleware(['auth', 'active'])->name('bookings.review.store');
+Route::get('/my/notifications', [NotificationCenterController::class, 'index'])->middleware(['auth', 'active'])->name('notifications.index');
 
 Route::get('/dashboard', function () {
     $user = auth()->user();

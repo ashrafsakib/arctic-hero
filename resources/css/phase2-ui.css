@@ -1069,6 +1069,95 @@
     transition: width 0.25s ease;
 }
 
+/* ---------- Customer Notification Bell & Center ---------- */
+
+.ah-bell-wrap {
+    position: relative;
+}
+
+.ah-bell-btn {
+    position: relative;
+    display: inline-flex;
+    min-height: 2.125rem;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0 0.7rem;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: transparent;
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ah-bell-btn:hover {
+    border-color: var(--ah-yellow);
+    color: var(--ah-yellow);
+}
+
+.ah-bell-count {
+    display: inline-grid;
+    min-width: 1.15rem;
+    height: 1.15rem;
+    padding: 0 0.25rem;
+    place-items: center;
+    background: var(--ah-yellow);
+    color: var(--ah-obsidian);
+    font-family: var(--ah-font-mono);
+    font-size: 0.65rem;
+    font-weight: 700;
+}
+
+.ah-bell-popover {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.5rem);
+    z-index: 50;
+    width: min(22rem, 90vw);
+    border: 1px solid var(--ah-border-strong);
+    background: var(--ah-surface);
+    color: var(--ah-ink);
+    box-shadow: var(--ah-shadow-toast);
+}
+
+.ah-booking-context-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+    padding: 0.85rem 1.1rem;
+    border-left: 4px solid var(--ah-yellow-underline);
+    border-top: 1px solid var(--ah-border);
+    border-right: 1px solid var(--ah-border);
+    border-bottom: 1px solid var(--ah-border);
+    background: #fffef2;
+    font-size: 0.8125rem;
+}
+
+.ah-quick-places {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.5rem;
+}
+
+.ah-quick-place-chip {
+    padding: 0.3rem 0.6rem;
+    border: 1px solid var(--ah-border-strong);
+    background: #ffffff;
+    color: var(--ah-ink);
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ah-quick-place-chip:hover {
+    border-color: var(--ah-obsidian);
+    background: #fff9b8;
+}
+
 /* ---------- Reduced Motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {

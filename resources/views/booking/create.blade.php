@@ -37,6 +37,32 @@
             <div class="booking-alert" role="alert">{{ $errors->first() }}</div>
         @endif
 
+        @php
+            $prefillItinerary = request()->query('itinerary');
+            $prefillSafeRoute = request()->query('safe_route');
+            $prefilledDriverNotes = old('customer_notes');
+            if ($prefilledDriverNotes === null && ($prefillItinerary || $prefillSafeRoute)) {
+                $parts = [];
+                if ($prefillSafeRoute) {
+                    $parts[] = 'Preferred safe-routing corridor: ' . \Illuminate\Support\Str::headline($prefillSafeRoute);
+                }
+                if ($prefillItinerary) {
+                    $parts[] = 'Multi-stop tourist itinerary: ' . $prefillItinerary;
+                }
+                $prefilledDriverNotes = implode("\n", $parts);
+            }
+        @endphp
+
+        @if ($prefillItinerary || $prefillSafeRoute)
+            <div class="ah-booking-context-bar" role="status">
+                <div>
+                    <strong>{{ $prefillItinerary ? 'Multi-stop itinerary attached' : 'Safe-routing preference attached' }}:</strong>
+                    <span>{{ $prefillItinerary ?: \Illuminate\Support\Str::headline($prefillSafeRoute) }} — automatically included in your driver notes.</span>
+                </div>
+                <a class="font-semibold underline decoration-yellow-600 underline-offset-4" href="{{ $prefillItinerary ? route('journey-planner.index') : route('safe-routing.index') }}">Edit plan</a>
+            </div>
+        @endif
+
         <form action="{{ route('booking.store') }}" method="post" data-booking-form>
             @csrf
             <input type="hidden" name="pickup_lat" value="{{ old('pickup_lat') }}">
@@ -47,6 +73,16 @@
                 <div class="booking-step-heading"><span>01 / Route</span><h2>Where are we picking you up?</h2><p>Choose a known place or tap the map to set each point.</p></div>
                 <div class="booking-route-layout">
                     <div class="booking-route-fields">
+                        @if ($locations->isNotEmpty())
+                            <div>
+                                <p class="mb-1 text-[11px] font-bold uppercase tracking-wider text-slate-500">Quick Oulu stops (fills selected point)</p>
+                                <div class="ah-quick-places">
+                                    @foreach ($locations->take(4) as $quickLoc)
+                                        <button type="button" class="ah-quick-place-chip" data-quick-place="{{ $quickLoc->address }}">{{ $quickLoc->name }}</button>
+                                    @endforeach
+                                </div>
+                            </div>
+                        @endif
                         <label class="booking-input"><span><i class="pickup-dot"></i>Pickup</span><input name="pickup_address" list="known-locations" value="{{ old('pickup_address', $pickup) }}" placeholder="Address, landmark or map point" autocomplete="off"><button type="button" data-select-pickup aria-label="Set pickup point on map" aria-pressed="true">Selected for map</button></label>
                         <label class="booking-input"><span><i class="destination-dot"></i>Destination</span><input name="destination_address" list="known-locations" value="{{ old('destination_address', $destination) }}" placeholder="Where are you going?" autocomplete="off"><button type="button" data-select-destination aria-label="Set destination point on map" aria-pressed="false">Set on map</button></label>
                         <datalist id="known-locations">@foreach ($locations as $location)<option value="{{ $location->address }}">{{ $location->name }}</option>@endforeach</datalist>
@@ -59,6 +95,10 @@
                             <label class="booking-input"><span>Luggage bags</span><select name="luggage_count">@for ($count = 0; $count <= 10; $count++)<option value="{{ $count }}" @selected(old('luggage_count', 0) == $count)>{{ $count }} {{ $count === 1 ? 'bag' : 'bags' }}</option>@endfor</select></label>
                         </div>
                         <p class="booking-map-hint"><span>+</span> Tap the map to set the selected point. Drag a pin to fine-tune.</p>
+                        <div class="flex flex-wrap gap-4 pt-1 text-xs font-semibold">
+                            <a class="underline decoration-yellow-600 underline-offset-4" href="{{ route('safe-routing.index') }}">Compare winter route risk →</a>
+                            <a class="underline decoration-yellow-600 underline-offset-4" href="{{ route('journey-planner.index') }}">Plan multi-stop tour →</a>
+                        </div>
                     </div>
                     <div class="booking-map-wrap"><div id="booking-map" aria-label="Map of Oulu for selecting pickup and destination"></div><div class="booking-map-legend"><span><i class="pickup-dot"></i>Pickup</span><span><i class="destination-dot"></i>Destination</span></div></div>
                 </div>
@@ -85,7 +125,7 @@
                         <small>Estimate uses the selected route and vehicle rates. Final fare may vary.</small>
                     </aside>
                 </div>
-                <label class="booking-input booking-notes"><span>Notes for your driver <small>Optional</small></span><textarea name="customer_notes" rows="3" maxlength="2000" placeholder="Accessibility needs, child seat or other details"></textarea></label>
+                <label class="booking-input booking-notes"><span>Notes for your driver <small>Optional</small></span><textarea name="customer_notes" rows="3" maxlength="2000" placeholder="Accessibility needs, child seat or other details">{{ $prefilledDriverNotes }}</textarea></label>
                 <p class="booking-step-error" data-step-error role="alert"></p>
                 <div class="booking-step-actions"><button type="button" class="booking-previous" data-previous-step>← Back to route</button><button type="button" class="booking-next" data-next-step>Review booking <span>→</span></button></div>
             </section>

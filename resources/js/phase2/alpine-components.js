@@ -17,6 +17,7 @@ import { registerDispatchComponents } from './dispatch-dashboard';
 import { registerSafeRoutingComponents } from './safe-routing-map';
 import { registerJourneyPlannerComponents } from './journey-planner';
 import { registerAnalyticsComponents } from './analytics-dashboard';
+import { registerNotificationComponents } from './customer-notifications';
 
 export function registerPhase2Components(Alpine) {
     registerDriverComponents(Alpine);
@@ -25,6 +26,7 @@ export function registerPhase2Components(Alpine) {
     registerSafeRoutingComponents(Alpine);
     registerJourneyPlannerComponents(Alpine);
     registerAnalyticsComponents(Alpine);
+    registerNotificationComponents(Alpine);
     Alpine.data('ahDrawer', (name) => ({
         name,
         open: false,
