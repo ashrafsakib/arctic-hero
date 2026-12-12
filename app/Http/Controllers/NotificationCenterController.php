@@ -2,31 +2,28 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\NotificationPreference;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\View\View;
 
-/**
- * Frontend UI controller for Phase 2 Task 9 (Customer notification and booking interface improvements).
- * Reads persisted Laravel database notifications when present or supplies realistic Oulu
- * customer dispatch, reminder, and winter safe-routing alerts until Backend Task 9 is merged.
- */
 class NotificationCenterController extends Controller
 {
     public function index(Request $request): View
     {
         $user = $request->user();
         $notifications = $this->loadNotifications($user);
+        $prefs = $user ? NotificationPreference::forUser($user) : null;
 
         return view('notifications.index', [
             'notifications' => $notifications->values(),
             'preferences' => [
-                'email_confirmations' => true,
-                'reminder_24h' => true,
-                'reminder_1h' => true,
-                'driver_assigned_alert' => true,
-                'winter_route_advisories' => true,
-                'preferred_channel' => 'email_and_in_app',
+                'email_confirmations' => (bool) ($prefs?->email_confirmations ?? true),
+                'reminder_24h' => (bool) ($prefs?->reminder_24h ?? true),
+                'reminder_1h' => (bool) ($prefs?->reminder_1h ?? true),
+                'driver_assigned_alert' => (bool) ($prefs?->driver_assigned_alert ?? true),
+                'winter_route_advisories' => (bool) ($prefs?->winter_route_advisories ?? true),
+                'preferred_channel' => (string) ($prefs?->preferred_channel ?? 'email_and_in_app'),
             ],
         ]);
     }

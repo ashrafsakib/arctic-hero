@@ -6,6 +6,7 @@ use App\Models\Booking;
 use App\Models\Driver;
 use App\Models\User;
 use App\Models\Vehicle;
+use App\Services\Notifications\BookingReminderService;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -13,6 +14,10 @@ use Illuminate\Validation\ValidationException;
 class DispatchSchedulingService
 {
     public const STATUSES = ['unassigned', 'dispatched', 'en_route', 'completed', 'cancelled'];
+
+    public function __construct(private readonly ?BookingReminderService $reminderService = null)
+    {
+    }
 
     public function findDriverConflict(Driver $driver, Booking $targetBooking): ?Booking
     {
@@ -129,7 +134,9 @@ class DispatchSchedulingService
             $vehicle = $this->resolveVehicleForDriver($driver, $explicitVehicleId);
         }
 
-        return DB::transaction(function () use ($booking, $driver, $vehicle, $dispatchStatus, $notes, $actor): Booking {
+        $previousDriverId = $booking->driver_id;
+
+        $updated = DB::transaction(function () use ($booking, $driver, $vehicle, $dispatchStatus, $notes, $actor): Booking {
             $nextBookingStatus = $booking->status;
             if (in_array($dispatchStatus, ['dispatched', 'en_route'], true) && in_array($booking->status, [Booking::PENDING, Booking::CONTACTED], true)) {
                 $nextBookingStatus = Booking::CONFIRMED;
@@ -165,6 +172,12 @@ class DispatchSchedulingService
 
             return $booking->fresh(['customer', 'vehicleType', 'driver', 'vehicle']);
         });
+
+        if ($driver && (int) $previousDriverId !== (int) $driver->id && in_array($updated->dispatch_status, ['dispatched', 'en_route'], true)) {
+            ($this->reminderService ?? app(BookingReminderService::class))->sendDriverAssignedAlert($updated);
+        }
+
+        return $updated;
     }
 
     /**

@@ -20,6 +20,7 @@ use App\Http\Controllers\Admin\ReviewController as AdminReviewController;
 use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\VehicleAssignmentController;
 use App\Http\Controllers\Admin\VehicleController;
+use App\Http\Controllers\Api\NotificationApiController;
 use App\Http\Controllers\Api\SafeRoutingApiController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\ContactController;
@@ -52,6 +53,13 @@ Route::get('/my/bookings/{booking}', [BookingController::class, 'show'])->middle
 Route::post('/my/bookings/{booking}/cancellation', [BookingController::class, 'requestCancellation'])->middleware(['auth', 'active'])->name('bookings.cancellation.store');
 Route::post('/my/bookings/{booking}/review', [BookingController::class, 'storeReview'])->middleware(['auth', 'active'])->name('bookings.review.store');
 Route::get('/my/notifications', [NotificationCenterController::class, 'index'])->middleware(['auth', 'active'])->name('notifications.index');
+Route::middleware(['auth', 'active', 'throttle:phase2-api'])->prefix('api/notifications')->name('api.notifications.')->group(function () {
+    Route::get('/', [NotificationApiController::class, 'index'])->name('index');
+    Route::post('/read-all', [NotificationApiController::class, 'markAllRead'])->name('read-all');
+    Route::patch('/preferences', [NotificationApiController::class, 'updatePreferences'])->name('preferences');
+    Route::patch('/{notificationId}/read', [NotificationApiController::class, 'markRead'])->name('read');
+    Route::delete('/{notificationId}', [NotificationApiController::class, 'destroy'])->name('destroy');
+});
 
 Route::get('/dashboard', function () {
     $user = auth()->user();
