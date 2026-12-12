@@ -1,7 +1,10 @@
 <x-app-layout>
     <x-slot name="header"><h2 class="text-xl font-semibold text-slate-800">Operations report</h2></x-slot>
     <div class="admin-page py-8"><div class="mx-auto max-w-7xl space-y-6 px-4 sm:px-6 lg:px-8">
-        <div><p class="text-xs font-bold uppercase tracking-widest text-yellow-700">Booking analytics</p><h1 class="mt-2 text-3xl font-semibold text-slate-900">Operations report</h1><p class="mt-2 text-sm text-slate-600">Booking volume, status mix, and completed-trip fare totals for the selected period.</p></div>
+        <div class="flex flex-wrap items-end justify-between gap-4">
+            <div><p class="text-xs font-bold uppercase tracking-widest text-yellow-700">Booking analytics</p><h1 class="mt-2 text-3xl font-semibold text-slate-900">Operations report</h1><p class="mt-2 text-sm text-slate-600">Booking volume, status mix, and completed-trip fare totals for the selected period.</p></div>
+            <a class="ah-btn ah-btn-primary" href="{{ route('admin.analytics.index') }}">Open interactive analytics →</a>
+        </div>
         @if ($errors->any())<p class="border-l-4 border-red-700 bg-red-50 px-4 py-3 text-sm text-red-950" role="alert">{{ $errors->first() }}</p>@endif
         <form class="flex flex-wrap items-end gap-3 border border-slate-200 bg-white p-4" method="get" action="{{ route('admin.reports.index') }}">
             <label class="text-sm font-medium text-slate-700">From<input class="mt-1 block min-h-10 border-slate-300" name="date_from" type="date" value="{{ $dateFrom }}" required></label>

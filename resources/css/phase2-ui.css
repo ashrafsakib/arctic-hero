@@ -1031,6 +1031,44 @@
     }
 }
 
+/* ---------- Business Analytics Dashboard & Charts ---------- */
+
+.ah-chart-grid {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 1080px) {
+    .ah-chart-grid.cols-wide-side {
+        grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.95fr);
+    }
+
+    .ah-chart-grid.cols-two {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.ah-svg-chart {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+}
+
+.ah-stacked-bar {
+    display: flex;
+    height: 1.25rem;
+    width: 100%;
+    overflow: hidden;
+    background: #e2e8f0;
+}
+
+.ah-stacked-seg {
+    height: 100%;
+    transition: width 0.25s ease;
+}
+
 /* ---------- Reduced Motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {

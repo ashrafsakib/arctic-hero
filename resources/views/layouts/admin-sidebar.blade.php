@@ -19,6 +19,7 @@
         <a @class(['is-current' => request()->routeIs('admin.drivers.*')]) @if (request()->routeIs('admin.drivers.*')) aria-current="page" @endif href="{{ route('admin.drivers.index') }}"><span aria-hidden="true">11</span>Drivers</a>
         <a @class(['is-current' => request()->routeIs('admin.dispatch.*')]) @if (request()->routeIs('admin.dispatch.*')) aria-current="page" @endif href="{{ route('admin.dispatch.index') }}"><span aria-hidden="true">12</span>Dispatch calendar</a>
         <a @class(['is-current' => request()->routeIs('safe-routing.*')]) @if (request()->routeIs('safe-routing.*')) aria-current="page" @endif href="{{ route('safe-routing.index') }}"><span aria-hidden="true">13</span>Safe-routing map</a>
+        <a @class(['is-current' => request()->routeIs('admin.analytics.*')]) @if (request()->routeIs('admin.analytics.*')) aria-current="page" @endif href="{{ route('admin.analytics.index') }}"><span aria-hidden="true">14</span>Analytics &amp; charts</a>
     </nav>
 
     <div class="admin-sidebar-footer">
