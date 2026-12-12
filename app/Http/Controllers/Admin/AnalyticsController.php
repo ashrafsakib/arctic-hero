@@ -5,23 +5,31 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Booking;
 use App\Models\Vehicle;
+use App\Services\Analytics\AnalyticsAggregationService;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\View\View;
 
-/**
- * Frontend UI controller for Phase 2 Task 8 (Business analytics dashboard and charts).
- * Surfaces live summary figures where available and provides structured multi-period
- * datasets (7d / 30d / 90d) matching Backend Task 8's analytics aggregation API contract.
- */
 class AnalyticsController extends Controller
 {
+    public function __construct(private readonly AnalyticsAggregationService $analyticsService)
+    {
+    }
+
     public function index(): View
     {
         $liveBookingsCount = Schema::hasTable('bookings') ? Booking::count() : 0;
         $liveVehiclesCount = Schema::hasTable('vehicles') ? Vehicle::count() : 4;
 
+        $datasets = $liveBookingsCount > 0
+            ? [
+                '7d' => $this->analyticsService->aggregate('7d'),
+                '30d' => $this->analyticsService->aggregate('30d'),
+                '90d' => $this->analyticsService->aggregate('90d'),
+            ]
+            : $this->buildPeriodDatasets($liveBookingsCount, $liveVehiclesCount);
+
         return view('admin.analytics.index', [
-            'datasets' => $this->buildPeriodDatasets($liveBookingsCount, $liveVehiclesCount),
+            'datasets' => $datasets,
             'initialRange' => '30d',
         ]);
     }

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AnalyticsController;
+use App\Http\Controllers\Admin\Api\AnalyticsApiController;
 use App\Http\Controllers\Admin\Api\DispatchApiController;
 use App\Http\Controllers\Admin\Api\DriverApiController;
 use App\Http\Controllers\Admin\Api\FleetOperationsApiController;
@@ -118,6 +119,8 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
         Route::patch('/dispatch/{booking}', [DispatchApiController::class, 'update'])->name('dispatch.update');
         Route::post('/dispatch/{booking}/check-conflicts', [DispatchApiController::class, 'checkConflicts'])->name('dispatch.check-conflicts');
         Route::get('/ml-predictions', [MlPredictionLogApiController::class, 'index'])->name('ml-predictions.index');
+        Route::get('/analytics', [AnalyticsApiController::class, 'index'])->name('analytics.index');
+        Route::get('/analytics/export', [AnalyticsApiController::class, 'exportCsv'])->name('analytics.export');
     });
 });
 
