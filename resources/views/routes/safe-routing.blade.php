@@ -101,7 +101,7 @@
                 <div class="ah-safe-routing-grid">
                     {{-- LEFT PANEL: Route Inputs + Alternative Route Cards --}}
                     <div class="space-y-4">
-                        <x-ui.card eyebrow="Corridor planner" title="Select origin &amp; destination">
+                        <x-ui.card eyebrow="Corridor planner" title="Select origin & destination">
                             <form class="space-y-3.5" @submit.prevent="evaluateRoutes()">
                                 <label class="block text-xs font-semibold uppercase tracking-wide text-slate-600">
                                     Pickup stop
@@ -180,18 +180,13 @@
                             </div>
 
                             <template x-for="route in routes" :key="route.id">
-                                <div
+                                <article
                                     class="ah-route-card"
                                     :class="[
                                         selectedRouteId === route.id ? 'is-selected' : '',
                                         'tier-' + getRiskTier(route.risk_score).key
                                     ]"
-                                    role="button"
-                                    tabindex="0"
-                                    :aria-pressed="(selectedRouteId === route.id).toString()"
                                     @click="selectRoute(route.id)"
-                                    @keydown.enter.prevent="selectRoute(route.id)"
-                                    @keydown.space.prevent="selectRoute(route.id)"
                                 >
                                     <div class="flex flex-wrap items-start justify-between gap-2">
                                         <div class="min-w-0">
@@ -199,7 +194,15 @@
                                                 <span x-show="route.recommended" class="ah-badge ah-badge-success">Recommended</span>
                                                 <span class="ah-badge ah-badge-neutral" x-text="route.tag"></span>
                                             </div>
-                                            <h3 class="mt-1.5 text-sm font-bold text-slate-900" x-text="route.name"></h3>
+                                            <h3 class="mt-1.5 text-sm font-bold text-slate-900">
+                                                <button
+                                                    type="button"
+                                                    class="text-left hover:underline"
+                                                    :aria-pressed="(selectedRouteId === route.id).toString()"
+                                                    @click.stop="selectRoute(route.id)"
+                                                    x-text="route.name"
+                                                ></button>
+                                            </h3>
                                         </div>
                                         <span class="ah-badge" :class="getRiskTier(route.risk_score).badgeClass" x-text="route.risk_score + '/100 · ' + getRiskTier(route.risk_score).label"></span>
                                     </div>
@@ -242,7 +245,7 @@
                                             Book this route ↗
                                         </a>
                                     </div>
-                                </div>
+                                </article>
                             </template>
                         </div>
                     </div>

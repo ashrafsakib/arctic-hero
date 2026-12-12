@@ -13,7 +13,7 @@
         <div class="ah-container ah-stack">
             <x-ui.page-header
                 eyebrow="Live ride operations · Phase 2"
-                title="Booking calendar &amp; dispatch dashboard"
+                title="Booking calendar & dispatch dashboard"
                 subtitle="Schedule Oulu pickups across day and week views, pair unassigned bookings with compliant drivers, and resolve timing or capacity conflicts before dispatch."
                 :breadcrumbs="[
                     ['label' => 'Admin', 'url' => route('admin.dashboard')],
@@ -209,7 +209,7 @@
 
                 {{-- Right Sidebar: Unassigned Queue + Driver Roster --}}
                 <aside class="space-y-5">
-                    <x-ui.card eyebrow="Action queue" title="Unassigned bookings" subtitle="Click any booking to assign a compliant driver &amp; vehicle.">
+                    <x-ui.card eyebrow="Action queue" title="Unassigned bookings" subtitle="Click any booking to assign a compliant driver & vehicle.">
                         <div class="space-y-3" x-show="unassignedBookings.length > 0">
                             <template x-for="item in unassignedBookings" :key="'queue-' + item.id">
                                 <div class="border border-amber-200 bg-amber-50/70 p-3 text-xs">
@@ -237,7 +237,7 @@
                         </p>
                     </x-ui.card>
 
-                    <x-ui.card eyebrow="Live roster" title="Drivers &amp; shift capacity">
+                    <x-ui.card eyebrow="Live roster" title="Drivers & shift capacity">
                         <ul class="divide-y divide-slate-200">
                             <template x-for="driver in drivers" :key="'roster-' + driver.id">
                                 <li class="flex items-start justify-between gap-3 py-3 first:pt-0 last:pb-0 text-xs">
@@ -337,7 +337,7 @@
         </div>
 
         {{-- CONFLICT-AWARE DISPATCH ASSIGNMENT DRAWER --}}
-        <x-ui.drawer name="dispatch-assign" eyebrow="Ride dispatch" title="Assign driver &amp; vehicle" size="md">
+        <x-ui.drawer name="dispatch-assign" eyebrow="Ride dispatch" title="Assign driver & vehicle" size="md">
             <template x-if="activeBooking">
                 <form class="space-y-5" @submit.prevent="confirmDispatch()">
                     <div class="border border-slate-200 bg-slate-50 p-4 text-sm">

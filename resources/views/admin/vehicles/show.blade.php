@@ -12,7 +12,7 @@
             </div>
         </section>
 
-        <x-ui.card eyebrow="Phase 2 operations" title="Driver assignment &amp; maintenance" subtitle="Manage shift pairings, workshop service intervals, and winter readiness for this vehicle.">
+        <x-ui.card eyebrow="Phase 2 operations" title="Driver assignment & maintenance" subtitle="Manage shift pairings, workshop service intervals, and winter readiness for this vehicle.">
             <x-slot:actions>
                 <a class="ah-btn ah-btn-primary" href="{{ route('admin.fleet.assignments') }}">Open assignment workbench →</a>
             </x-slot:actions>

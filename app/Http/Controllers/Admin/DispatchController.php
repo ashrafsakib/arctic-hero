@@ -57,7 +57,7 @@ class DispatchController extends Controller
                         'customer_phone' => $booking->customer?->phone ?? '+358 40 000 0000',
                         'booking_date' => $booking->booking_date->format('Y-m-d'),
                         'booking_time' => substr((string) $booking->booking_time, 0, 5),
-                        'duration_min' => max(15, (int) ceil(((float) ($booking->distance_km ?: 12)) / 35 * 60)),
+                        'duration_min' => (int) ($booking->estimated_duration_minutes ?: max(15, (int) ceil(((float) ($booking->distance_km ?: 12)) / 35 * 60))),
                         'pickup_address' => $booking->pickup_address,
                         'destination_address' => $booking->destination_address,
                         'passengers' => (int) $booking->passengers,
@@ -70,7 +70,7 @@ class DispatchController extends Controller
                         'vehicle_name' => $dispatchStatus === 'unassigned' ? null : ($index % 2 === 0 ? 'Arctic Sedan 01 (ABC-123)' : 'Polar Van 04 (XYZ-456)'),
                         'risk_score' => [18, 26, 42, 15][$index % 4],
                         'priority' => $index === 0 ? 'high' : 'normal',
-                        'notes' => $booking->special_requests ?: 'Standard pickup.',
+                        'notes' => $booking->customer_notes ?: 'Standard pickup.',
                         'show_url' => route('admin.bookings.show', $booking),
                     ];
                 });

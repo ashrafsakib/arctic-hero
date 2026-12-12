@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto';
 
 const viewportTests = '**/responsive.spec.js';
 const visualTests = '**/visual-regression.spec.js';
-const journeyTests = ['**/cancellation-flow.spec.js', '**/customer-management.spec.js', '**/review-flow.spec.js'];
+const journeyTests = ['**/cancellation-flow.spec.js', '**/customer-management.spec.js', '**/review-flow.spec.js', '**/phase2-ui.spec.js'];
 const runId = randomUUID();
 process.env.ARCTIC_HERO_E2E_RUN_ID = runId;
 const browsers = [

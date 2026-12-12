@@ -6,7 +6,7 @@
         <div class="ah-container ah-stack">
             <x-ui.page-header
                 eyebrow="Customer updates · Phase 2"
-                title="Notification center &amp; reminders"
+                title="Notification center & reminders"
                 subtitle="Track driver assignments, upcoming Oulu pickup reminders, and ML winter route advisories in one place."
                 :breadcrumbs="[
                     ['label' => 'Dashboard', 'url' => route('dashboard')],
@@ -28,7 +28,7 @@
 
             <div class="grid gap-6 lg:grid-cols-[minmax(0,1.55fr)_minmax(290px,0.85fr)]">
                 {{-- Notification Feed --}}
-                <x-ui.card eyebrow="Inbox" title="Ride alerts &amp; advisories" flush>
+                <x-ui.card eyebrow="Inbox" title="Ride alerts & advisories" flush>
                     <x-slot:actions>
                         <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filter notifications">
                             <template x-for="tab in filterTabs" :key="tab.key">
@@ -103,7 +103,7 @@
 
                 {{-- Reminder & Alert Preferences Card --}}
                 <aside class="space-y-5">
-                    <x-ui.card eyebrow="Reminder settings" title="Booking &amp; safety alerts" subtitle="Control when Arctic Hero notifies you before Oulu pickups.">
+                    <x-ui.card eyebrow="Reminder settings" title="Booking & safety alerts" subtitle="Control when Arctic Hero notifies you before Oulu pickups.">
                         <form class="space-y-4" @submit.prevent="savePreferences()">
                             <label class="flex items-start gap-3 text-sm text-slate-800 cursor-pointer">
                                 <input type="checkbox" class="mt-1 border-slate-400 text-slate-900 focus:ring-yellow-500" x-model="preferences.email_confirmations">

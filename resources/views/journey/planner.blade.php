@@ -111,7 +111,7 @@
                     {{-- LEFT COLUMN: Trip Settings + Ordered Stops + Attraction Library --}}
                     <div class="space-y-5">
                         {{-- Journey Settings --}}
-                        <x-ui.card eyebrow="Trip configuration" title="Group, timing &amp; vehicle">
+                        <x-ui.card eyebrow="Trip configuration" title="Group, timing & vehicle">
                             <div class="grid gap-3.5 sm:grid-cols-3">
                                 <label class="text-xs font-semibold uppercase tracking-wide text-slate-600">
                                     Start time
@@ -138,7 +138,7 @@
                         </x-ui.card>
 
                         {{-- Ordered Multi-Stop Itinerary Builder --}}
-                        <x-ui.card eyebrow="Your route" title="Ordered stops &amp; stopovers">
+                        <x-ui.card eyebrow="Your route" title="Ordered stops & stopovers">
                             <x-slot:actions>
                                 <button
                                     type="button"
@@ -276,7 +276,7 @@
                         <x-ui.map-shell
                             mapId="journey-planner-map"
                             title="Multi-Stop Oulu Route Map"
-                            subtitle="Numbered itinerary &amp; leg risk preview"
+                            subtitle="Numbered itinerary & leg risk preview"
                             ariaLabel="Interactive multi-stop tourist journey map of Oulu"
                             height="28rem"
                         >
@@ -299,7 +299,7 @@
                         </x-ui.map-shell>
 
                         {{-- Live Journey Metrics & Transparent Multi-Stop Fare Breakdown --}}
-                        <x-ui.card eyebrow="Journey summary &amp; fare estimate" title="Estimated multi-stop charter" aria-live="polite">
+                        <x-ui.card eyebrow="Journey summary & fare estimate" title="Estimated multi-stop charter" aria-live="polite">
                             <div class="grid gap-3 sm:grid-cols-4">
                                 <div class="border border-slate-200 bg-slate-50 p-3">
                                     <span class="block text-xs text-slate-500">Total distance</span>

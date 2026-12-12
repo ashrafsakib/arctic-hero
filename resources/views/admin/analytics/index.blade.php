@@ -13,7 +13,7 @@
         <div class="ah-container ah-stack">
             <x-ui.page-header
                 eyebrow="Business intelligence · Phase 2"
-                title="Analytics dashboard &amp; charts"
+                title="Analytics dashboard & charts"
                 subtitle="Monitor Oulu booking growth, revenue trends, vehicle-class mix, driver reliability, and ML safe-routing risk distribution."
                 :breadcrumbs="[
                     ['label' => 'Admin', 'url' => route('admin.dashboard')],
@@ -91,7 +91,7 @@
             <div class="ah-chart-grid cols-wide-side">
                 <x-ui.card
                     eyebrow="Trend performance"
-                    title="Revenue &amp; booking volume over time"
+                    title="Revenue & booking volume over time"
                     subtitle="Hover or focus any period point to inspect exact revenue, bookings, and winter route risk."
                 >
                     <x-slot:actions>

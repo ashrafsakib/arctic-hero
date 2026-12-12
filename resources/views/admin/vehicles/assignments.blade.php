@@ -13,7 +13,7 @@
         <div class="ah-container ah-stack">
             <x-ui.page-header
                 eyebrow="Fleet operations · Phase 2"
-                title="Vehicle assignments &amp; maintenance"
+                title="Vehicle assignments & maintenance"
                 subtitle="Pair dispatch-ready vehicles with compliant drivers, monitor winter service intervals, and schedule workshop maintenance without dispatch conflicts."
                 :breadcrumbs="[
                     ['label' => 'Admin', 'url' => route('admin.dashboard')],
