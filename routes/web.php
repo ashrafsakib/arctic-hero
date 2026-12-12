@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\AnalyticsController;
 use App\Http\Controllers\Admin\Api\DriverApiController;
+use App\Http\Controllers\Admin\Api\FleetOperationsApiController;
 use App\Http\Controllers\Admin\BookingController as AdminBookingController;
 use App\Http\Controllers\Admin\ContactSubmissionController;
 use App\Http\Controllers\Admin\CustomerController as AdminCustomerController;
@@ -102,6 +103,11 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
         Route::post('/drivers/{driver}/documents', [DriverApiController::class, 'storeDocument'])->name('drivers.documents.store');
         Route::patch('/drivers/{driver}/documents/{document}', [DriverApiController::class, 'updateDocument'])->name('drivers.documents.update');
         Route::delete('/drivers/{driver}/documents/{document}', [DriverApiController::class, 'destroyDocument'])->name('drivers.documents.destroy');
+
+        Route::post('/vehicles/{vehicle}/assignments', [FleetOperationsApiController::class, 'assign'])->name('vehicles.assignments.store');
+        Route::delete('/vehicles/{vehicle}/assignments', [FleetOperationsApiController::class, 'unassign'])->name('vehicles.assignments.destroy');
+        Route::post('/vehicles/{vehicle}/maintenance', [FleetOperationsApiController::class, 'storeMaintenance'])->name('vehicles.maintenance.store');
+        Route::patch('/maintenance/{maintenanceLog}', [FleetOperationsApiController::class, 'updateMaintenance'])->name('maintenance.update');
     });
 });
 
