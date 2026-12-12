@@ -10,7 +10,6 @@ import {
     getRiskTier,
     notifyToast,
 } from './api-client';
-import * as sampleData from './sample-data';
 import { registerDriverComponents } from './driver-management';
 import { registerVehicleAssignmentComponents } from './vehicle-assignment';
 import { registerDispatchComponents } from './dispatch-dashboard';
@@ -142,7 +141,6 @@ export function registerPhase2Components(Alpine) {
         formatDistance,
         formatDuration,
         notifyToast,
-        sampleData,
         openDrawer(name, options = {}) {
             window.dispatchEvent(new CustomEvent('open-drawer', { detail: { name, ...options } }));
         },

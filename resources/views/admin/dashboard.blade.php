@@ -38,6 +38,19 @@
                 <section class="rounded border border-slate-200 bg-white p-6"><p class="text-sm text-slate-600">Reports and settings</p><p class="mt-4 flex flex-wrap gap-4 text-sm font-semibold"><a class="underline decoration-yellow-500 underline-offset-4" href="{{ route('admin.reports.index') }}">Open reports</a><a class="underline decoration-yellow-500 underline-offset-4" href="{{ route('admin.settings.edit') }}">Company settings</a></p></section>
                 <section class="rounded border border-slate-200 bg-white p-6"><p class="text-sm text-slate-600">Customer accounts</p><p class="mt-2 text-4xl font-semibold text-slate-900">{{ $customerCount }}</p><a class="mt-5 inline-block text-sm font-semibold underline decoration-yellow-500 underline-offset-4" href="{{ route('admin.customers.index') }}">Find customers</a></section>
             </div>
+
+            <section class="mt-8 border border-slate-200 bg-white p-6" aria-labelledby="phase2-modules-heading">
+                <p class="text-xs font-bold uppercase tracking-widest text-yellow-700">Phase 2 operations</p>
+                <h2 id="phase2-modules-heading" class="mt-1 text-xl font-semibold text-slate-900">Fleet, dispatch, safe-routing &amp; analytics</h2>
+                <p class="mt-1 text-sm text-slate-600">Direct access to the Phase 2 operational workbenches.</p>
+                <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+                    <a class="border border-slate-200 bg-slate-50 p-4 text-sm font-semibold text-slate-900 hover:border-yellow-500 hover:bg-yellow-50" href="{{ route('admin.drivers.index') }}">Driver roster &amp; docs →</a>
+                    <a class="border border-slate-200 bg-slate-50 p-4 text-sm font-semibold text-slate-900 hover:border-yellow-500 hover:bg-yellow-50" href="{{ route('admin.fleet.assignments') }}">Vehicle assignments →</a>
+                    <a class="border border-slate-200 bg-slate-50 p-4 text-sm font-semibold text-slate-900 hover:border-yellow-500 hover:bg-yellow-50" href="{{ route('admin.dispatch.index') }}">Dispatch calendar →</a>
+                    <a class="border border-slate-200 bg-slate-50 p-4 text-sm font-semibold text-slate-900 hover:border-yellow-500 hover:bg-yellow-50" href="{{ route('safe-routing.index') }}">ML Safe-Routing map →</a>
+                    <a class="border border-slate-200 bg-slate-50 p-4 text-sm font-semibold text-slate-900 hover:border-yellow-500 hover:bg-yellow-50" href="{{ route('admin.analytics.index') }}">Analytics &amp; charts →</a>
+                </div>
+            </section>
         </div>
     </div>
 </x-app-layout>
