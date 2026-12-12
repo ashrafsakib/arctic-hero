@@ -144,11 +144,13 @@ class FleetOperationsService
         $assignment = $vehicle->activeAssignment;
         $driver = $assignment?->driver;
 
-        $tripsToday = Booking::query()
-            ->where('vehicle_id', $vehicle->id)
-            ->whereDate('booking_date', today())
-            ->whereNotIn('status', [Booking::CANCELLED, Booking::REJECTED])
-            ->count();
+        $tripsToday = array_key_exists('trips_today_count', $vehicle->getAttributes())
+            ? (int) $vehicle->getAttribute('trips_today_count')
+            : Booking::query()
+                ->where('vehicle_id', $vehicle->id)
+                ->whereDate('booking_date', today())
+                ->whereNotIn('status', [Booking::CANCELLED, Booking::REJECTED])
+                ->count();
 
         return [
             'id' => $vehicle->id,

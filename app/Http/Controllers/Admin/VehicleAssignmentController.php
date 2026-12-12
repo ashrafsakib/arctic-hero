@@ -20,6 +20,11 @@ class VehicleAssignmentController extends Controller
     {
         $liveVehicles = Vehicle::query()
             ->with(['vehicleType', 'activeAssignment.driver'])
+            ->withCount([
+                'bookings as trips_today_count' => fn ($q) => $q
+                    ->whereDate('booking_date', today())
+                    ->whereNotIn('status', [\App\Models\Booking::CANCELLED, \App\Models\Booking::REJECTED]),
+            ])
             ->orderBy('name')
             ->get();
 

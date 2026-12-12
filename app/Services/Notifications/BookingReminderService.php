@@ -6,6 +6,7 @@ use App\Models\Booking;
 use App\Models\NotificationPreference;
 use App\Notifications\CustomerRideAlert;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Throwable;
 
@@ -63,11 +64,23 @@ class BookingReminderService
         $sent = 0;
 
         $candidates = Booking::query()
-            ->with('customer')
+            ->with('customer.notificationPreference')
             ->whereIn('status', [Booking::PENDING, Booking::CONFIRMED])
             ->whereDate('booking_date', '>=', $now->toDateString())
             ->whereDate('booking_date', '<=', $horizon->toDateString())
             ->get();
+
+        $customerIds = $candidates->pluck('customer_id')->filter()->unique()->values();
+        $existingKeys = DB::table('notifications')
+            ->where('type', CustomerRideAlert::class)
+            ->whereIn('notifiable_id', $customerIds)
+            ->pluck('data')
+            ->map(function (string $json): string {
+                $decoded = json_decode($json, true) ?: [];
+
+                return ($decoded['booking_id'] ?? '0').':'.($decoded['reminder_window'] ?? '');
+            })
+            ->flip();
 
         foreach ($candidates as $booking) {
             $customer = $booking->customer;
@@ -80,19 +93,14 @@ class BookingReminderService
                 continue;
             }
 
-            $prefs = NotificationPreference::forUser($customer);
+            $prefs = $customer->notificationPreference ?? NotificationPreference::forUser($customer);
             $optedIn = $leadHours <= 2 ? $prefs->reminder_1h : $prefs->reminder_24h;
             if (! $optedIn) {
                 continue;
             }
 
-            $alreadySent = $customer->notifications()
-                ->where('type', CustomerRideAlert::class)
-                ->get()
-                ->contains(fn ($n): bool => (int) ($n->data['booking_id'] ?? 0) === (int) $booking->id
-                    && (string) ($n->data['reminder_window'] ?? '') === $windowKey);
-
-            if ($alreadySent) {
+            $dedupeKey = "{$booking->id}:{$windowKey}";
+            if ($existingKeys->has($dedupeKey)) {
                 continue;
             }
 
@@ -107,6 +115,7 @@ class BookingReminderService
                 'action_label' => 'Review booking',
             ]));
 
+            $existingKeys->put($dedupeKey, true);
             $sent++;
         }
 
