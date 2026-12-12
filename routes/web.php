@@ -16,6 +16,7 @@ use App\Http\Controllers\Admin\VehicleController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\FleetController;
+use App\Http\Controllers\JourneyPlannerController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RoutesController;
 use App\Http\Controllers\SafeRoutingController;
@@ -31,6 +32,7 @@ Route::post('/contact', [ContactController::class, 'store'])->middleware('thrott
 Route::get('/fleet', [FleetController::class, 'index'])->name('fleet.index');
 Route::get('/routes', [RoutesController::class, 'index'])->name('routes.index');
 Route::get('/safe-routing', [SafeRoutingController::class, 'index'])->name('safe-routing.index');
+Route::get('/journey-planner', [JourneyPlannerController::class, 'index'])->name('journey-planner.index');
 Route::get('/booking', [BookingController::class, 'create'])->name('booking.create');
 Route::post('/booking', [BookingController::class, 'store'])->name('booking.store');
 Route::get('/booking/complete', [BookingController::class, 'complete'])->middleware(['auth', 'active'])->name('booking.complete');

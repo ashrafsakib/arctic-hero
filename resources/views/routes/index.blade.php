@@ -48,7 +48,7 @@
         </section>
 
         <section class="routes-summary" aria-label="Oulu route overview">
-            <strong>{{ $locations->count() }} local stops</strong><span>City centre</span><span>Airport connections</span><span>Coastal destinations</span><a href="{{ route('safe-routing.index') }}" class="underline decoration-yellow-500 underline-offset-4 font-semibold">ML Safe-Routing Map ↗</a>
+            <strong>{{ $locations->count() }} local stops</strong><span>City centre</span><span>Airport connections</span><span>Coastal destinations</span><a href="{{ route('safe-routing.index') }}" class="underline decoration-yellow-500 underline-offset-4 font-semibold">ML Safe-Routing Map ↗</a><a href="{{ route('journey-planner.index') }}" class="underline decoration-yellow-500 underline-offset-4 font-semibold">Multi-Stop Planner ↗</a>
         </section>
 
         <section class="routes-explorer" id="route-planner">

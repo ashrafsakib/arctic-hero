@@ -33,6 +33,7 @@
                 <a href="{{ route('booking.create') }}">Book a ride</a>
                 <a href="{{ route('routes.index') }}">Oulu routes</a>
                 <a href="{{ route('safe-routing.index') }}" aria-current="page">Safe routing</a>
+                <a href="{{ route('journey-planner.index') }}">Journey planner</a>
                 <a href="{{ route('contact.index') }}">Contact</a>
             </nav>
             <div class="header-actions">
