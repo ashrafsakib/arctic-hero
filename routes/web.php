@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\AnalyticsController;
 use App\Http\Controllers\Admin\Api\DispatchApiController;
 use App\Http\Controllers\Admin\Api\DriverApiController;
 use App\Http\Controllers\Admin\Api\FleetOperationsApiController;
+use App\Http\Controllers\Admin\Api\MlPredictionLogApiController;
 use App\Http\Controllers\Admin\BookingController as AdminBookingController;
 use App\Http\Controllers\Admin\ContactSubmissionController;
 use App\Http\Controllers\Admin\CustomerController as AdminCustomerController;
@@ -116,6 +117,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
         Route::get('/dispatch', [DispatchApiController::class, 'index'])->name('dispatch.index');
         Route::patch('/dispatch/{booking}', [DispatchApiController::class, 'update'])->name('dispatch.update');
         Route::post('/dispatch/{booking}/check-conflicts', [DispatchApiController::class, 'checkConflicts'])->name('dispatch.check-conflicts');
+        Route::get('/ml-predictions', [MlPredictionLogApiController::class, 'index'])->name('ml-predictions.index');
     });
 });
 
