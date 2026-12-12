@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AnalyticsController;
+use App\Http\Controllers\Admin\Api\DriverApiController;
 use App\Http\Controllers\Admin\BookingController as AdminBookingController;
 use App\Http\Controllers\Admin\ContactSubmissionController;
 use App\Http\Controllers\Admin\CustomerController as AdminCustomerController;
@@ -94,7 +95,14 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     Route::patch('/customers/{customer}/status', [AdminCustomerController::class, 'updateStatus'])->name('customers.status.update');
     Route::get('/fleet/assignments', [VehicleAssignmentController::class, 'index'])->name('fleet.assignments');
     Route::resource('vehicles', VehicleController::class);
-    Route::resource('drivers', AdminDriverController::class)->only(['index', 'create', 'store', 'show', 'edit', 'update']);
+    Route::resource('drivers', AdminDriverController::class);
+    Route::middleware('throttle:phase2-api')->prefix('api')->name('api.')->group(function () {
+        Route::get('/drivers', [DriverApiController::class, 'index'])->name('drivers.index');
+        Route::patch('/drivers/{driver}/status', [DriverApiController::class, 'updateStatus'])->name('drivers.status');
+        Route::post('/drivers/{driver}/documents', [DriverApiController::class, 'storeDocument'])->name('drivers.documents.store');
+        Route::patch('/drivers/{driver}/documents/{document}', [DriverApiController::class, 'updateDocument'])->name('drivers.documents.update');
+        Route::delete('/drivers/{driver}/documents/{document}', [DriverApiController::class, 'destroyDocument'])->name('drivers.documents.destroy');
+    });
 });
 
 Route::middleware(['auth', 'active'])->group(function () {

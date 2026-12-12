@@ -61,3 +61,5 @@ foreach (['chromium', 'firefox', 'webkit'] as $browser) {
         ]);
     }
 }
+
+(new \Database\Seeders\Phase2Seeder())->run();

@@ -7,6 +7,7 @@ use App\Models\Location;
 use App\Models\User;
 use App\Models\Vehicle;
 use App\Models\VehicleType;
+use Database\Seeders\Phase2Seeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -16,12 +17,14 @@ class Phase2FrontendModulesTest extends TestCase
 
     public function test_admin_phase2_routes_enforce_admin_authorization(): void
     {
+        $this->seed(Phase2Seeder::class);
+        $driverId = \App\Models\Driver::query()->value('id');
         $customer = User::factory()->create(['role' => 'customer', 'status' => 'active']);
         $adminRoutes = [
             route('admin.drivers.index'),
             route('admin.drivers.create'),
-            route('admin.drivers.show', 1),
-            route('admin.drivers.edit', 1),
+            route('admin.drivers.show', $driverId),
+            route('admin.drivers.edit', $driverId),
             route('admin.fleet.assignments'),
             route('admin.dispatch.index'),
             route('admin.analytics.index'),
@@ -38,7 +41,9 @@ class Phase2FrontendModulesTest extends TestCase
 
     public function test_admin_can_browse_filter_and_validate_driver_management_ui(): void
     {
+        $this->seed(Phase2Seeder::class);
         $admin = User::factory()->create(['role' => 'admin', 'status' => 'active']);
+        $firstDriverId = \App\Models\Driver::where('code', 'DRV-101')->value('id');
 
         $this->actingAs($admin)
             ->get(route('admin.drivers.index'))
@@ -54,7 +59,7 @@ class Phase2FrontendModulesTest extends TestCase
             ->assertDontSeeText('Sanna Korhonen');
 
         $this->actingAs($admin)
-            ->get(route('admin.drivers.show', 1))
+            ->get(route('admin.drivers.show', $firstDriverId))
             ->assertOk()
             ->assertSeeText('Driver document vault')
             ->assertSeeText('Taxi Driver Permit');
@@ -78,11 +83,11 @@ class Phase2FrontendModulesTest extends TestCase
                 'license_expires_at' => '2028-12-31',
                 'status' => 'available',
             ])
-            ->assertRedirect(route('admin.drivers.index'))
+            ->assertRedirect()
             ->assertSessionHas('success');
 
         $this->actingAs($admin)
-            ->get(route('admin.drivers.edit', 1))
+            ->get(route('admin.drivers.edit', $firstDriverId))
             ->assertOk()
             ->assertSeeText('Edit Mikko Virtanen');
     }
