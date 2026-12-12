@@ -18,6 +18,7 @@ use App\Http\Controllers\Admin\ReviewController as AdminReviewController;
 use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\VehicleAssignmentController;
 use App\Http\Controllers\Admin\VehicleController;
+use App\Http\Controllers\Api\SafeRoutingApiController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\FleetController;
@@ -38,6 +39,8 @@ Route::post('/contact', [ContactController::class, 'store'])->middleware('thrott
 Route::get('/fleet', [FleetController::class, 'index'])->name('fleet.index');
 Route::get('/routes', [RoutesController::class, 'index'])->name('routes.index');
 Route::get('/safe-routing', [SafeRoutingController::class, 'index'])->name('safe-routing.index');
+Route::post('/api/safe-routing/evaluate', [SafeRoutingApiController::class, 'evaluate'])->middleware('throttle:phase2-routing')->name('api.safe-routing.evaluate');
+Route::get('/api/safe-routing/corridors', [SafeRoutingApiController::class, 'corridors'])->middleware('throttle:phase2-routing')->name('api.safe-routing.corridors');
 Route::get('/journey-planner', [JourneyPlannerController::class, 'index'])->name('journey-planner.index');
 Route::get('/booking', [BookingController::class, 'create'])->name('booking.create');
 Route::post('/booking', [BookingController::class, 'store'])->name('booking.store');

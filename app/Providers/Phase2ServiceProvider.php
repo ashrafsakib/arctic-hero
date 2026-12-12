@@ -2,8 +2,11 @@
 
 namespace App\Providers;
 
+use App\Contracts\RoutingEngineInterface;
 use App\Services\Integrations\ExternalApiClient;
 use App\Services\Integrations\IntegrationHealthService;
+use App\Services\Routing\OsrmRoutingEngine;
+use App\Services\Routing\RouteRecommendationService;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
@@ -15,6 +18,8 @@ class Phase2ServiceProvider extends ServiceProvider
     {
         $this->app->singleton(ExternalApiClient::class);
         $this->app->singleton(IntegrationHealthService::class);
+        $this->app->singleton(RoutingEngineInterface::class, OsrmRoutingEngine::class);
+        $this->app->singleton(RouteRecommendationService::class);
     }
 
     public function boot(): void
