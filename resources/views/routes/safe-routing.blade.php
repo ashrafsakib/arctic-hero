@@ -1,74 +1,36 @@
-<!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Safe-Routing Map | {{ config('company.name', 'Arctic Hero') }}</title>
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
-<body class="bg-[#f1f1ef] text-[#171714] antialiased">
-    <a class="admin-skip-link" href="#main-content">Skip to main content</a>
+@php
+    $isDriverView = Auth::check() && Auth::user()->isDriver();
+@endphp
 
-    <header class="site-header" x-data="{ open: false }">
-        <div class="utility-bar">
-            <div class="utility-inner">
-                <div class="utility-contact">
-                    <a href="tel:{{ config('company.phone') }}">{{ config('company.phone') }}</a>
-                    <a href="mailto:{{ config('company.email') }}">{{ config('company.email') }}</a>
-                </div>
-                <div class="utility-social">
-                    <span>OULU, FINLAND</span>
-                    <span>ML SAFE-ROUTING · WINTER ADVISORY</span>
-                </div>
-            </div>
-        </div>
-        <div class="header-inner">
-            <a href="{{ url('/') }}" class="brand" aria-label="Arctic Hero home"><span class="brand-mark"></span><span>ARCTIC <b>HERO</b></span></a>
-            <nav class="desktop-nav" aria-label="Main navigation">
-                <a href="{{ url('/') }}#services">Services</a>
-                <a href="{{ route('fleet.index') }}">Our fleet</a>
-                <a href="{{ route('booking.create') }}">Book a ride</a>
-                <a href="{{ route('routes.index') }}">Oulu routes</a>
-                <a href="{{ route('safe-routing.index') }}" aria-current="page">Safe routing</a>
-                <a href="{{ route('journey-planner.index') }}">Journey planner</a>
-                <a href="{{ route('contact.index') }}">Contact</a>
-            </nav>
-            <div class="header-actions">
-                @auth
-                    <a href="{{ route('dashboard') }}" class="text-link">Dashboard</a>
-                @else
-                    <a href="{{ route('login') }}" class="text-link">Log in</a>
-                @endauth
-                <a href="{{ route('booking.create') }}" class="button button-small">Book a taxi <span class="arrow">↗</span></a>
-            </div>
-            <button type="button" class="menu-toggle" @click="open = !open" :aria-expanded="open.toString()" aria-label="Toggle navigation"><span></span><span></span></button>
-            <nav x-cloak x-show="open" class="mobile-nav" aria-label="Mobile navigation">
-                <a href="{{ url('/') }}#services" @click="open = false">Services</a>
-                <a href="{{ route('fleet.index') }}" @click="open = false">Our fleet</a>
-                <a href="{{ route('booking.create') }}" @click="open = false">Book a ride</a>
-                <a href="{{ route('routes.index') }}" @click="open = false">Oulu routes</a>
-                <a href="{{ route('safe-routing.index') }}" aria-current="page" @click="open = false">Safe routing</a>
-                <a href="{{ route('contact.index') }}" @click="open = false">Contact</a>
-            </nav>
-        </div>
-    </header>
+<x-public-or-portal-layout
+    :title="'Safe-Routing Map | '.config('company.name', 'Arctic Hero')"
+    body-class="bg-[#f1f1ef] text-[#171714] antialiased"
+    utility-tag="ML SAFE-ROUTING · WINTER ADVISORY"
+    active-nav="safe-routing"
+    footer-label="Oulu, Finland · Safe-Routing Map"
+    :footer-link-url="route('routes.index')"
+    footer-link-label="Oulu routes"
+>
+    <x-slot:head>
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+    </x-slot:head>
 
-    <main
-        id="main-content"
-        tabindex="-1"
+    <div
         x-data="ahSafeRoutingMap(@js($locations), @js($initialPayload), @js($presetCorridors), @js(route('booking.create')))"
     >
         {{-- Arctic Hero Safe-Routing Hero Banner --}}
         <section class="ah-safe-hero">
             <div class="ah-safe-hero-inner">
                 <div>
-                    <p class="ah-eyebrow text-yellow-300">Phase 2 · ML Risk-Aware Navigation · Oulu</p>
+                    <p class="ah-eyebrow text-yellow-300">
+                        {{ $isDriverView ? 'Driver Operations · Oulu Winter Corridor Advisory' : 'Phase 2 · ML Risk-Aware Navigation · Oulu' }}
+                    </p>
                     <h1>Safe-Routing Map</h1>
                     <p class="mt-2 max-w-2xl text-sm text-white/80">
-                        Compare alternative Oulu taxi corridors with segment-level winter risk estimates, road hazard advisories, and direct booking handoff.
+                        {{ $isDriverView
+                            ? 'Inspect segment-level winter road risk, ice & snow hazard advisories, and safest Oulu corridors before departing on your assigned trips.'
+                            : 'Compare alternative Oulu taxi corridors with segment-level winter risk estimates, road hazard advisories, and direct booking handoff.' }}
                     </p>
                 </div>
 
@@ -237,13 +199,23 @@
                                         >
                                             Explain risk score
                                         </button>
-                                        <a
-                                            class="ah-btn ah-btn-primary px-3 py-1.5 text-xs"
-                                            :href="bookingUrlForRoute(route)"
-                                            @click.stop
-                                        >
-                                            Book this route ↗
-                                        </a>
+                                        @if ($isDriverView)
+                                            <a
+                                                class="ah-btn ah-btn-primary px-3 py-1.5 text-xs"
+                                                href="{{ route('driver.dashboard') }}"
+                                                @click.stop
+                                            >
+                                                Back to my trips ↗
+                                            </a>
+                                        @else
+                                            <a
+                                                class="ah-btn ah-btn-primary px-3 py-1.5 text-xs"
+                                                :href="bookingUrlForRoute(route)"
+                                                @click.stop
+                                            >
+                                                Book this route ↗
+                                            </a>
+                                        @endif
                                     </div>
                                 </article>
                             </template>
@@ -344,17 +316,5 @@
                 @include('routes.partials.route-comparison')
             </div>
         </div>
-
-        <x-ui.toast-stack />
-    </main>
-
-    <footer class="site-footer">
-        <div class="fleet-footer-row">
-            <a href="{{ url('/') }}" class="brand light-brand"><span class="brand-mark"></span><span>ARCTIC <b>HERO</b></span></a>
-            <span>Oulu, Finland · Safe-Routing Map</span>
-            <a href="{{ route('routes.index') }}">Oulu routes</a>
-            <span>© {{ date('Y') }} Arctic Hero</span>
-        </div>
-    </footer>
-</body>
-</html>
+    </div>
+</x-public-or-portal-layout>

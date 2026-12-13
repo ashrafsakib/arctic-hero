@@ -1274,9 +1274,419 @@
     }
 }
 
+/* ---------- Role-Based Portal Shells (Driver, Customer, Admin) ---------- */
+
+.driver-shell {
+    min-height: 100vh;
+    background: var(--ah-bg);
+    color: var(--ah-ink);
+}
+
+.driver-shell :focus-visible {
+    outline: 2px solid var(--ah-yellow);
+    outline-offset: 3px;
+}
+
+.driver-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--ah-teal-dark);
+    color: #ffffff;
+    border-bottom: 3px solid var(--ah-yellow);
+    box-shadow: 0 4px 16px rgba(16, 35, 42, 0.22);
+}
+
+.driver-header-inner {
+    position: relative;
+    display: flex;
+    width: min(100% - 2rem, 80rem);
+    min-height: 70px;
+    margin: 0 auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+.driver-brand {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 0.65rem;
+    color: #ffffff;
+    font: 700 12px/1.1 var(--ah-font-sans);
+    letter-spacing: 0.08em;
+    text-decoration: none;
+}
+
+.driver-brand b {
+    color: var(--ah-yellow);
+}
+
+.driver-brand small {
+    display: block;
+    margin-top: 2px;
+    color: rgba(255, 255, 255, 0.62);
+    font: 700 9px/1 var(--ah-font-mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.driver-brand-mark {
+    display: grid;
+    width: 31px;
+    height: 31px;
+    place-items: center;
+    border: 2px solid var(--ah-yellow);
+    border-radius: 50%;
+    color: var(--ah-yellow);
+    font: 700 17px/1 var(--ah-font-display);
+}
+
+.driver-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0 auto;
+}
+
+.driver-nav-links a {
+    display: inline-flex;
+    min-height: 40px;
+    align-items: center;
+    padding: 0 0.9rem;
+    border-bottom: 2px solid transparent;
+    color: rgba(255, 255, 255, 0.78);
+    font: 600 12px/1 var(--ah-font-sans);
+    text-decoration: none;
+    transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.driver-nav-links a:hover,
+.driver-nav-links a.is-active {
+    color: var(--ah-yellow);
+    border-bottom-color: var(--ah-yellow);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.driver-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.driver-shift-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.35rem 0.7rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(0, 0, 0, 0.25);
+    color: #ffffff;
+    font: 600 11px/1 var(--ah-font-mono);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.driver-shift-pill:hover {
+    border-color: var(--ah-yellow);
+    color: var(--ah-yellow);
+}
+
+.driver-shift-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #94a3b8;
+}
+
+.driver-shift-dot[data-status="on_duty"],
+.driver-shift-dot[data-status="available"] {
+    background: #22c55e;
+}
+
+.driver-shift-dot[data-status="on_trip"] {
+    background: var(--ah-yellow);
+}
+
+.driver-shift-dot[data-status="inactive"] {
+    background: #ef4444;
+}
+
+.driver-profile-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.driver-profile-chip span {
+    display: grid;
+    width: 28px;
+    height: 28px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--ah-yellow);
+    color: var(--ah-obsidian);
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.driver-profile-chip b {
+    font-weight: 600;
+}
+
+.driver-header-actions form button,
+.driver-mobile-nav form button {
+    min-height: 34px;
+    padding: 0 0.8rem;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: transparent;
+    color: #ffffff;
+    font: 600 11px/1 var(--ah-font-sans);
+    cursor: pointer;
+}
+
+.driver-header-actions form button:hover,
+.driver-mobile-nav form button:hover {
+    border-color: var(--ah-yellow);
+    color: var(--ah-yellow);
+}
+
+.driver-menu-toggle {
+    display: none;
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: transparent;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.driver-menu-toggle span {
+    width: 16px;
+    height: 1.5px;
+    background: #ffffff;
+}
+
+.driver-mobile-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.75rem 1rem 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    background: #0d1d23;
+}
+
+.driver-mobile-meta {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.4rem 0.5rem 0.65rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--ah-yellow);
+    font: 600 11px var(--ah-font-mono);
+}
+
+.driver-mobile-nav a {
+    padding: 0.65rem 0.5rem;
+    color: rgba(255, 255, 255, 0.9);
+    font: 600 13px var(--ah-font-sans);
+    text-decoration: none;
+}
+
+.driver-mobile-nav a:hover {
+    color: var(--ah-yellow);
+}
+
+.driver-mobile-nav form {
+    margin-top: 0.4rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.driver-content-header {
+    background: #ffffff;
+    border-bottom: 1px solid var(--ah-border);
+}
+
+.driver-footer {
+    margin-top: auto;
+    background: var(--ah-teal-dark);
+    color: rgba(255, 255, 255, 0.8);
+    border-top: 2px solid var(--ah-yellow);
+    padding: 1.5rem 1rem;
+}
+
+.driver-footer-inner {
+    width: min(100%, 80rem);
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    font-size: 12px;
+}
+
+.driver-footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.driver-footer-hotline {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 11px;
+}
+
+.driver-footer-hotline a {
+    color: var(--ah-yellow);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.driver-footer-hotline a:hover {
+    text-decoration: underline;
+}
+
+.driver-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.driver-footer-links a {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.driver-footer-links a:hover {
+    color: var(--ah-yellow);
+}
+
+.driver-footer-copy {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.58);
+    font: 500 11px var(--ah-font-mono);
+}
+
+.customer-footer {
+    margin-top: auto;
+    background: var(--ah-obsidian);
+    color: rgba(255, 255, 255, 0.75);
+    border-top: 2px solid var(--ah-yellow);
+    padding: 1.35rem 5%;
+}
+
+.customer-footer-inner {
+    width: min(100%, 1220px);
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    font-size: 12px;
+}
+
+.customer-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.customer-footer-links a {
+    color: rgba(255, 255, 255, 0.75);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.customer-footer-links a:hover {
+    color: var(--ah-yellow);
+}
+
+.customer-footer-copy {
+    color: rgba(255, 255, 255, 0.52);
+    font: 500 11px var(--ah-font-mono);
+}
+
+.admin-footer {
+    margin-top: auto;
+    border-top: 1px solid var(--ah-border);
+    background: #ffffff;
+    color: var(--ah-ink-muted);
+    padding: 1rem clamp(20px, 4vw, 54px);
+    font-size: 11px;
+}
+
+.admin-footer-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+}
+
+.admin-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.admin-footer-links a {
+    color: var(--ah-ink-secondary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.admin-footer-links a:hover {
+    color: var(--ah-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--ah-yellow-underline);
+}
+
+/* Ensure main grows so role footers always stay pinned to the bottom */
+.admin-main > main,
+.driver-shell > main,
+.customer-app > main {
+    flex: 1 0 auto;
+}
+
+/* Remove extra top offset on shared hero banners when rendered inside sticky/sidebar role portals */
+[data-portal-shell="driver"] .ah-safe-hero,
+[data-portal-shell="admin"] .ah-safe-hero,
+[data-portal-shell="customer"] .ah-safe-hero {
+    padding-top: 2.25rem;
+}
+
+@media (max-width: 960px) {
+    .driver-nav-links,
+    .driver-header-actions {
+        display: none;
+    }
+
+    .driver-menu-toggle {
+        display: inline-flex;
+    }
+}
+
 @media print {
     .admin-sidebar,
+    .admin-footer,
+    .driver-header,
+    .driver-footer,
     .customer-nav,
+    .customer-footer,
     .site-header,
     .site-footer,
     .ah-toast-stack,

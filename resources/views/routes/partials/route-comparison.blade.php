@@ -306,13 +306,19 @@
 
         <x-slot:footer>
             <button type="button" class="ah-btn ah-btn-secondary" @click="$dispatch('close-drawer', 'route-risk-explain')">Close</button>
-            <a
-                class="ah-btn ah-btn-primary"
-                x-show="explainedRoute"
-                :href="explainedRoute ? bookingUrlForRoute(explainedRoute) : '#'"
-            >
-                Book this route ↗
-            </a>
+            @if (Auth::check() && Auth::user()->isDriver())
+                <a class="ah-btn ah-btn-primary" href="{{ route('driver.dashboard') }}">
+                    Back to my trips ↗
+                </a>
+            @else
+                <a
+                    class="ah-btn ah-btn-primary"
+                    x-show="explainedRoute"
+                    :href="explainedRoute ? bookingUrlForRoute(explainedRoute) : '#'"
+                >
+                    Book this route ↗
+                </a>
+            @endif
         </x-slot:footer>
     </x-ui.drawer>
 </section>

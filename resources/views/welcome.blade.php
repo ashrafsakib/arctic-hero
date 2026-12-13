@@ -25,7 +25,9 @@
                 </nav>
                 <div class="header-actions">
                     @auth
-                        <a href="{{ route('dashboard') }}" class="text-link">Dashboard</a>
+                        <a href="{{ Auth::user()->isAdmin() ? route('admin.dashboard') : (Auth::user()->isDriver() ? route('driver.dashboard') : route('dashboard')) }}" class="text-link">
+                            {{ Auth::user()->isAdmin() ? 'Admin portal' : (Auth::user()->isDriver() ? 'Driver portal' : 'Dashboard') }}
+                        </a>
                     @else
                         <a href="{{ route('login') }}" class="text-link">Log in</a>
                     @endauth

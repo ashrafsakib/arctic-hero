@@ -1,41 +1,22 @@
-<!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Oulu Routes | {{ config('company.name', 'Arctic Hero') }}</title>
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
-<body class="site-shell routes-page">
-    <header class="site-header" x-data="{ open: false }">
-        <div class="utility-bar"><div class="utility-inner"><div class="utility-contact"><a href="tel:{{ config('company.phone') }}">{{ config('company.phone') }}</a><a href="mailto:{{ config('company.email') }}">{{ config('company.email') }}</a></div><div class="utility-social"><span>OULU, FINLAND</span><span>CITY · AIRPORT · GROUP</span></div></div></div>
-        <div class="header-inner">
-            <a href="{{ url('/') }}" class="brand" aria-label="Arctic Hero home"><span class="brand-mark"></span><span>ARCTIC <b>HERO</b></span></a>
-            <nav class="desktop-nav" aria-label="Main navigation">
-                <a href="{{ url('/') }}#services">Services</a>
-                <a href="{{ route('fleet.index') }}">Our fleet</a>
-                <a href="{{ route('booking.create') }}">Book a ride</a>
-                <a href="{{ route('routes.index') }}" aria-current="page">Oulu routes</a>
-                <a href="{{ route('contact.index') }}">Contact</a>
-            </nav>
-            <div class="header-actions">
-                @auth<a href="{{ route('dashboard') }}" class="text-link">Dashboard</a>@else<a href="{{ route('login') }}" class="text-link">Log in</a>@endauth
-                <a href="{{ route('booking.create') }}" class="button button-small">Book a taxi <span class="arrow">↗</span></a>
-            </div>
-            <button type="button" class="menu-toggle" @click="open = !open" :aria-expanded="open.toString()" aria-label="Toggle navigation"><span></span><span></span></button>
-            <nav x-cloak x-show="open" class="mobile-nav" aria-label="Mobile navigation">
-                <a href="{{ url('/') }}#services" @click="open = false">Services</a>
-                <a href="{{ route('fleet.index') }}" @click="open = false">Our fleet</a>
-                <a href="{{ route('booking.create') }}" @click="open = false">Book a ride</a>
-                <a href="{{ route('routes.index') }}" aria-current="page" @click="open = false">Oulu routes</a>
-                <a href="{{ route('contact.index') }}" @click="open = false">Contact</a>
-            </nav>
-        </div>
-    </header>
+@php
+    $isDriverView = Auth::check() && Auth::user()->isDriver();
+@endphp
 
-    <main>
+<x-public-or-portal-layout
+    :title="'Oulu Routes | '.config('company.name', 'Arctic Hero')"
+    :body-class="Auth::check() ? 'routes-page' : 'site-shell routes-page'"
+    utility-tag="CITY · AIRPORT · GROUP"
+    active-nav="routes"
+    footer-label="Oulu, Finland"
+    :footer-link-url="route('contact.index')"
+    footer-link-label="Contact our team"
+>
+    <x-slot:head>
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+    </x-slot:head>
+
+    <div class="routes-page-body">
         <section class="routes-hero">
             <img src="{{ asset('images/coastal-journey.jpg') }}" alt="Oulu coastline and city seen from above">
             <div class="routes-hero-copy">
@@ -88,10 +69,12 @@
             </section>
         @endif
 
-        <section class="routes-cta"><div><p class="routes-eyebrow">Ready when you are</p><h2>Let’s get you there.</h2><p>Set your pickup, choose a vehicle, and see your estimated fare.</p></div><a href="{{ route('booking.create') }}" class="button">Plan your ride <span class="arrow">↗</span></a></section>
-    </main>
+        @if ($isDriverView)
+            <section class="routes-cta"><div><p class="routes-eyebrow">Driver operations</p><h2>Ready for your next trip.</h2><p>Return to your Driver Portal to view assigned pickups or check corridor risk scores.</p></div><a href="{{ route('driver.dashboard') }}" class="button">Back to Driver Portal <span class="arrow">↗</span></a></section>
+        @else
+            <section class="routes-cta"><div><p class="routes-eyebrow">Ready when you are</p><h2>Let’s get you there.</h2><p>Set your pickup, choose a vehicle, and see your estimated fare.</p></div><a href="{{ route('booking.create') }}" class="button">Plan your ride <span class="arrow">↗</span></a></section>
+        @endif
+    </div>
 
-    <footer class="site-footer"><div class="fleet-footer-row"><a href="{{ url('/') }}" class="brand light-brand"><span class="brand-mark"></span><span>ARCTIC <b>HERO</b></span></a><span>Oulu, Finland</span><a href="{{ route('contact.index') }}">Contact our team</a><span>© {{ date('Y') }} Arctic Hero</span></div></footer>
     <script type="application/json" data-route-locations>@json($mapLocations)</script>
-</body>
-</html>
+</x-public-or-portal-layout>

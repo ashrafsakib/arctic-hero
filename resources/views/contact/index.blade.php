@@ -20,7 +20,7 @@
                 <a href="{{ route('contact.index') }}" aria-current="page">Contact</a>
             </nav>
             <div class="header-actions">
-                @auth<a href="{{ route('dashboard') }}" class="text-link">Dashboard</a>@else<a href="{{ route('login') }}" class="text-link">Log in</a>@endauth
+                @auth<a href="{{ Auth::user()->isAdmin() ? route('admin.dashboard') : (Auth::user()->isDriver() ? route('driver.dashboard') : route('dashboard')) }}" class="text-link">{{ Auth::user()->isAdmin() ? 'Admin portal' : (Auth::user()->isDriver() ? 'Driver portal' : 'Dashboard') }}</a>@else<a href="{{ route('login') }}" class="text-link">Log in</a>@endauth
                 <a href="{{ route('booking.create') }}" class="button button-small">Book a taxi <span class="arrow">↗</span></a>
             </div>
             <button type="button" class="menu-toggle" @click="open = !open" :aria-expanded="open.toString()" aria-label="Toggle navigation"><span></span><span></span></button>
