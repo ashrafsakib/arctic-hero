@@ -17,6 +17,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->alias([
             'admin' => \App\Http\Middleware\EnsureUserIsAdmin::class,
+            'driver' => \App\Http\Middleware\EnsureUserIsDriver::class,
             'active' => \App\Http\Middleware\EnsureUserIsActive::class,
         ]);
     })

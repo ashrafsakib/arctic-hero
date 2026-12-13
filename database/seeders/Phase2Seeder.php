@@ -4,10 +4,12 @@ namespace Database\Seeders;
 
 use App\Models\Driver;
 use App\Models\DriverDocument;
+use App\Models\User;
 use App\Models\Vehicle;
 use App\Models\VehicleAssignment;
 use App\Models\VehicleMaintenanceLog;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class Phase2Seeder extends Seeder
 {
@@ -102,6 +104,20 @@ class Phase2Seeder extends Seeder
             unset($item['documents']);
 
             $driver = Driver::updateOrCreate(['code' => $item['code']], $item);
+            if ($driver->code === 'DRV-101' && $driver->user_id === null) {
+                $driverUser = User::firstOrCreate(
+                    ['email' => $driver->email],
+                    [
+                        'name' => $driver->name,
+                        'phone' => $driver->phone,
+                        'role' => 'driver',
+                        'status' => 'active',
+                        'password' => Hash::make('password'),
+                        'email_verified_at' => now(),
+                    ]
+                );
+                $driver->update(['user_id' => $driverUser->id]);
+            }
             foreach ($docs as $doc) {
                 DriverDocument::updateOrCreate(
                     ['driver_id' => $driver->id, 'document_number' => $doc['document_number']],

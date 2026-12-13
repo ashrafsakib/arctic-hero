@@ -71,4 +71,9 @@ class User extends Authenticatable
     {
         return $this->role === 'admin' && $this->status === 'active';
     }
+
+    public function isDriver(): bool
+    {
+        return $this->role === 'driver' && $this->status === 'active';
+    }
 }

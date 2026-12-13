@@ -24,6 +24,7 @@ use App\Http\Controllers\Api\NotificationApiController;
 use App\Http\Controllers\Api\SafeRoutingApiController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\Driver\DriverPortalController;
 use App\Http\Controllers\FleetController;
 use App\Http\Controllers\JourneyPlannerController;
 use App\Http\Controllers\NotificationCenterController;
@@ -68,6 +69,10 @@ Route::get('/dashboard', function () {
         return redirect()->route('admin.dashboard');
     }
 
+    if ($user->isDriver()) {
+        return redirect()->route('driver.dashboard');
+    }
+
     $upcomingQuery = $user->bookings()
         ->whereDate('booking_date', '>=', today())
         ->whereNotIn('status', [Booking::COMPLETED, Booking::CANCELLED, Booking::REJECTED]);
@@ -85,6 +90,12 @@ Route::get('/dashboard', function () {
 
     return view('dashboard', compact('user', 'firstName', 'bookings', 'upcomingCount', 'completedTrips', 'totalTrips'));
 })->middleware(['auth', 'active', 'verified'])->name('dashboard');
+
+Route::prefix('driver')->name('driver.')->middleware(['auth', 'active', 'driver'])->group(function () {
+    Route::get('/', [DriverPortalController::class, 'index'])->name('dashboard');
+    Route::patch('/availability', [DriverPortalController::class, 'updateAvailability'])->name('availability.update');
+    Route::patch('/trips/{booking}/status', [DriverPortalController::class, 'updateTripStatus'])->name('trips.status');
+});
 
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
     Route::get('/', DashboardController::class)->name('dashboard');

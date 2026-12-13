@@ -14,12 +14,16 @@
                 <a class="{{ request()->routeIs('admin.drivers.*') ? 'is-active' : '' }}" href="{{ route('admin.drivers.index') }}">Drivers</a>
                 <a class="{{ request()->routeIs('admin.dispatch.*') ? 'is-active' : '' }}" href="{{ route('admin.dispatch.index') }}">Dispatch</a>
                 <a class="{{ request()->routeIs('admin.analytics.*') ? 'is-active' : '' }}" href="{{ route('admin.analytics.index') }}">Analytics</a>
+            @elseif (Auth::user()->isDriver())
+                <a class="{{ request()->routeIs('driver.dashboard') ? 'is-active' : '' }}" href="{{ route('driver.dashboard') }}">Driver portal</a>
+                <a href="{{ route('safe-routing.index') }}">Oulu safe routing</a>
+                <a href="{{ route('routes.index') }}">Oulu routes</a>
             @else
                 <a class="{{ request()->routeIs('dashboard') ? 'is-active' : '' }}" href="{{ route('dashboard') }}">Dashboard</a><a href="{{ route('booking.create') }}">Book a ride</a><a href="{{ url('/#services') }}">Services</a><a href="{{ route('fleet.index') }}">Our fleet</a><a href="{{ route('routes.index') }}">Oulu routes</a><a class="{{ request()->routeIs('safe-routing.*') ? 'is-active' : '' }}" href="{{ route('safe-routing.index') }}">Safe routing</a><a class="{{ request()->routeIs('journey-planner.*') ? 'is-active' : '' }}" href="{{ route('journey-planner.index') }}">Journey planner</a>
             @endif
         </div>
         <div class="customer-nav-actions">
-            @if (! Auth::user()->isAdmin())
+            @if (! Auth::user()->isAdmin() && ! Auth::user()->isDriver())
                 <div class="ah-bell-wrap" x-data="ahNotificationBell(@js(route('notifications.index')))" @click.outside="open = false" @keydown.escape.window="open = false">
                     <button
                         type="button"
@@ -61,6 +65,8 @@
     <div id="customer-mobile-nav" x-cloak x-show="open" class="customer-mobile-nav">
         @if (Auth::user()->isAdmin())
             <a href="{{ route('admin.dashboard') }}" @click="open = false">Admin dashboard</a><a href="{{ route('admin.vehicles.index') }}" @click="open = false">Fleet management</a><a href="{{ route('admin.pricing-rules.index') }}" @click="open = false">Pricing rules</a><a href="{{ route('admin.locations.index') }}" @click="open = false">Locations</a><a href="{{ route('admin.reviews.index') }}" @click="open = false">Reviews</a><a href="{{ route('admin.reports.index') }}" @click="open = false">Reports</a><a href="{{ route('admin.settings.edit') }}" @click="open = false">Company settings</a><a href="{{ route('admin.customers.index') }}" @click="open = false">Customers</a><a href="{{ route('admin.drivers.index') }}" @click="open = false">Drivers</a><a href="{{ route('admin.dispatch.index') }}" @click="open = false">Dispatch calendar</a>
+        @elseif (Auth::user()->isDriver())
+            <a href="{{ route('driver.dashboard') }}" @click="open = false">Driver portal</a><a href="{{ route('safe-routing.index') }}" @click="open = false">Safe routing</a><a href="{{ route('profile.edit') }}" @click="open = false">Manage profile</a>
         @else
             <a href="{{ route('dashboard') }}" @click="open = false">Dashboard</a><a href="{{ route('notifications.index') }}" @click="open = false">Notifications</a><a href="{{ route('booking.create') }}" @click="open = false">Book a ride</a><a href="{{ url('/#services') }}" @click="open = false">Services</a><a href="{{ route('fleet.index') }}" @click="open = false">Our fleet</a><a href="{{ route('routes.index') }}" @click="open = false">Oulu routes</a><a href="{{ route('safe-routing.index') }}" @click="open = false">Safe routing</a><a href="{{ route('journey-planner.index') }}" @click="open = false">Journey planner</a><a href="{{ route('profile.edit') }}" @click="open = false">Manage profile</a>
         @endif

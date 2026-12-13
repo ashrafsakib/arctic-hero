@@ -13,7 +13,7 @@ use Illuminate\Validation\ValidationException;
 
 class DispatchSchedulingService
 {
-    public const STATUSES = ['unassigned', 'dispatched', 'en_route', 'completed', 'cancelled'];
+    public const STATUSES = ['unassigned', 'dispatched', 'en_route', 'arrived', 'completed', 'cancelled'];
 
     public function __construct(private readonly ?BookingReminderService $reminderService = null)
     {
