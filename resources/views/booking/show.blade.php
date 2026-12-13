@@ -20,6 +20,21 @@
                 <section class="booking-customer-panel">
                     <div class="dashboard-section-heading"><div><p class="dashboard-eyebrow">Live updates</p><h2>Booking status</h2></div></div>
                     <ol class="booking-customer-history">@forelse ($statusHistories as $history)<li><span class="booking-history-dot"></span><div><strong>{{ \Illuminate\Support\Str::headline($history->status) }}</strong><time datetime="{{ $history->created_at->toIso8601String() }}">{{ $history->created_at->format('M j, Y · g:i A') }}</time></div></li>@empty<li><div><strong>{{ \Illuminate\Support\Str::headline($booking->status) }}</strong><time datetime="{{ $booking->created_at->toIso8601String() }}">{{ $booking->created_at->format('M j, Y · g:i A') }}</time></div></li>@endforelse</ol>
+                    <div class="booking-customer-help">
+                        <span>Live trip tracking</span>
+                        @php($trackingUrl = route('track.show', $booking->ensureTrackingToken()))
+                        <div class="flex flex-wrap items-center gap-3">
+                            <a href="{{ $trackingUrl }}" target="_blank" rel="noopener">Open live tracker ↗</a>
+                            <button
+                                type="button"
+                                class="text-xs font-semibold text-slate-800 underline decoration-yellow-600 underline-offset-4"
+                                x-data
+                                @click="navigator.clipboard?.writeText(@js($trackingUrl)); window.ArcticHeroUI?.notifyToast('Live tracking link copied!')"
+                            >
+                                Copy share link
+                            </button>
+                        </div>
+                    </div>
                     <div class="booking-customer-help"><span>Need help with this ride?</span><a href="mailto:{{ config('company.email') }}?subject={{ rawurlencode('Booking '.$booking->booking_code) }}">{{ config('company.email') }}</a><a href="tel:{{ config('company.phone') }}">{{ config('company.phone') }}</a></div>
                 </section>
             </div>

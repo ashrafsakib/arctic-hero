@@ -31,6 +31,7 @@ use App\Http\Controllers\NotificationCenterController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RoutesController;
 use App\Http\Controllers\SafeRoutingController;
+use App\Http\Controllers\TripTrackingController;
 use App\Models\Booking;
 use Illuminate\Support\Facades\Route;
 
@@ -46,6 +47,8 @@ Route::get('/safe-routing', [SafeRoutingController::class, 'index'])->name('safe
 Route::post('/api/safe-routing/evaluate', [SafeRoutingApiController::class, 'evaluate'])->middleware('throttle:phase2-routing')->name('api.safe-routing.evaluate');
 Route::get('/api/safe-routing/corridors', [SafeRoutingApiController::class, 'corridors'])->middleware('throttle:phase2-routing')->name('api.safe-routing.corridors');
 Route::get('/journey-planner', [JourneyPlannerController::class, 'index'])->name('journey-planner.index');
+Route::get('/track/{token}', [TripTrackingController::class, 'show'])->name('track.show');
+Route::get('/api/track/{token}', [TripTrackingController::class, 'status'])->middleware('throttle:phase2-routing')->name('api.track.status');
 Route::get('/booking', [BookingController::class, 'create'])->name('booking.create');
 Route::post('/booking', [BookingController::class, 'store'])->name('booking.store');
 Route::get('/booking/complete', [BookingController::class, 'complete'])->middleware(['auth', 'active'])->name('booking.complete');

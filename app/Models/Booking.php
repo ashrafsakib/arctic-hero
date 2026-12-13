@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Support\Str;
 
 class Booking extends Model
 {
@@ -28,7 +29,25 @@ class Booking extends Model
 
     public const CANCELLATION_REQUESTED = 'cancellation_requested';
 
-    protected $fillable = ['booking_code', 'customer_id', 'pickup_address', 'pickup_lat', 'pickup_lng', 'destination_address', 'destination_lat', 'destination_lng', 'booking_date', 'booking_time', 'passengers', 'luggage_count', 'vehicle_type_id', 'driver_id', 'vehicle_id', 'distance_km', 'selected_route_id', 'estimated_risk_score', 'multi_stop_itinerary', 'estimated_duration_minutes', 'base_fare', 'distance_fare', 'time_fare', 'extra_charge', 'total_fare', 'status', 'dispatch_status', 'dispatched_at', 'customer_notes', 'admin_notes', 'dispatch_notes', 'payment_method', 'payment_status'];
+    protected $fillable = ['booking_code', 'tracking_token', 'customer_id', 'pickup_address', 'pickup_lat', 'pickup_lng', 'destination_address', 'destination_lat', 'destination_lng', 'booking_date', 'booking_time', 'passengers', 'luggage_count', 'vehicle_type_id', 'driver_id', 'vehicle_id', 'distance_km', 'selected_route_id', 'estimated_risk_score', 'multi_stop_itinerary', 'estimated_duration_minutes', 'base_fare', 'distance_fare', 'time_fare', 'extra_charge', 'total_fare', 'status', 'dispatch_status', 'dispatched_at', 'customer_notes', 'admin_notes', 'dispatch_notes', 'payment_method', 'payment_status'];
+
+    protected static function booted(): void
+    {
+        static::creating(function (Booking $booking): void {
+            if (empty($booking->tracking_token)) {
+                $booking->tracking_token = Str::random(24);
+            }
+        });
+    }
+
+    public function ensureTrackingToken(): string
+    {
+        if (! $this->tracking_token) {
+            $this->forceFill(['tracking_token' => Str::random(24)])->saveQuietly();
+        }
+
+        return (string) $this->tracking_token;
+    }
 
     protected function casts(): array
     {
