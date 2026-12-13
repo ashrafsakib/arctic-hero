@@ -13,7 +13,10 @@
                 <section class="booking-customer-panel">
                     <div class="dashboard-section-heading"><div><p class="dashboard-eyebrow">Your journey</p><h2>Route</h2></div></div>
                     <div class="booking-customer-route"><div><span>Pickup</span><strong>{{ $booking->pickup_address }}</strong></div><div><span>Destination</span><strong>{{ $booking->destination_address }}</strong></div></div>
-                    <dl class="booking-customer-facts"><div><dt>Vehicle</dt><dd>{{ $booking->vehicleType->name }}</dd></div><div><dt>Passengers</dt><dd>{{ $booking->passengers }}</dd></div><div><dt>Luggage</dt><dd>{{ $booking->luggage_count }} bags</dd></div><div><dt>Pricing surcharge</dt><dd>€{{ number_format((float) $booking->extra_charge, 2) }}</dd></div><div><dt>Estimate</dt><dd>€{{ number_format((float) $booking->total_fare, 2) }}</dd></div></dl>
+                    <dl class="booking-customer-facts"><div><dt>Vehicle</dt><dd>{{ $booking->vehicleType->name }}</dd></div><div><dt>Passengers</dt><dd>{{ $booking->passengers }}</dd></div><div><dt>Luggage</dt><dd>{{ $booking->luggage_count }} bags</dd></div><div><dt>Pricing surcharge</dt><dd>€{{ number_format((float) $booking->extra_charge, 2) }}</dd></div>@if ((float) $booking->discount_amount > 0)<div><dt>Promo ({{ $booking->promo_code }})</dt><dd>−€{{ number_format((float) $booking->discount_amount, 2) }}</dd></div>@endif<div><dt>Estimate</dt><dd>€{{ number_format((float) $booking->total_fare, 2) }}</dd></div></dl>
+                    <div class="px-5 pb-4">
+                        <a class="dashboard-detail-link" href="{{ route('bookings.receipt', $booking) }}">View / Print VAT Receipt ↗</a>
+                    </div>
                     @if ($booking->customer_notes)<div class="booking-customer-note"><span>Your note</span><p>{{ $booking->customer_notes }}</p></div>@endif
                 </section>
 

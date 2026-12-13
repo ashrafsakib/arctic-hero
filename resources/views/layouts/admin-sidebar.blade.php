@@ -20,6 +20,7 @@
         <a @class(['is-current' => request()->routeIs('admin.dispatch.*')]) @if (request()->routeIs('admin.dispatch.*')) aria-current="page" @endif href="{{ route('admin.dispatch.index') }}"><span aria-hidden="true">12</span>Dispatch calendar</a>
         <a @class(['is-current' => request()->routeIs('safe-routing.*')]) @if (request()->routeIs('safe-routing.*')) aria-current="page" @endif href="{{ route('safe-routing.index') }}"><span aria-hidden="true">13</span>Safe-routing map</a>
         <a @class(['is-current' => request()->routeIs('admin.analytics.*')]) @if (request()->routeIs('admin.analytics.*')) aria-current="page" @endif href="{{ route('admin.analytics.index') }}"><span aria-hidden="true">14</span>Analytics &amp; charts</a>
+        <a @class(['is-current' => request()->routeIs('admin.promo-codes.*')]) @if (request()->routeIs('admin.promo-codes.*')) aria-current="page" @endif href="{{ route('admin.promo-codes.index') }}"><span aria-hidden="true">15</span>Promo codes</a>
     </nav>
 
     <div class="admin-sidebar-footer">

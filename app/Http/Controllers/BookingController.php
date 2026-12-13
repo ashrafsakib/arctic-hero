@@ -8,6 +8,7 @@ use App\Models\VehicleType;
 use App\Services\Booking\BookingNotificationService;
 use App\Services\Booking\FareCalculator;
 use App\Services\Booking\PricingRuleService;
+use App\Services\Booking\PromoCodeService;
 use App\Services\Booking\RouteEstimator;
 use App\Services\CompanySettings;
 use Illuminate\Http\RedirectResponse;
@@ -82,6 +83,7 @@ class BookingController extends Controller
             'luggage_count' => ['required', 'integer', 'between:0,10'],
             'vehicle_type_id' => ['required', 'integer', 'exists:vehicle_types,id'],
             'customer_notes' => ['nullable', 'string', 'max:2000'],
+            'promo_code' => ['nullable', 'string', 'max:40'],
         ]);
 
         $vehicleType = VehicleType::query()
@@ -108,6 +110,7 @@ class BookingController extends Controller
         RouteEstimator $routeEstimator,
         FareCalculator $fareCalculator,
         PricingRuleService $pricingRules,
+        PromoCodeService $promoCodes,
         BookingNotificationService $bookingNotifications,
     ): RedirectResponse {
         $data = $request->session()->pull('booking_draft');
@@ -135,7 +138,13 @@ class BookingController extends Controller
         $extraCharge = $pricingRules->extraChargeFor($scheduledAt);
         $fare = $fareCalculator->calculate($vehicleType, $route['distance_km'], $route['duration_minutes'], $extraCharge);
 
-        $booking = DB::transaction(function () use ($request, $data, $vehicleType, $route, $fare): Booking {
+        $promoResult = ! empty($data['promo_code'])
+            ? $promoCodes->evaluate((string) $data['promo_code'], (float) $fare['total_fare'])
+            : ['valid' => false, 'promo' => null, 'discount_amount' => 0.0, 'final_total' => (float) $fare['total_fare']];
+
+        $booking = DB::transaction(function () use ($request, $data, $vehicleType, $route, $fare, $promoResult, $promoCodes): Booking {
+            $appliedPromo = $promoResult['valid'] ? $promoResult['promo'] : null;
+
             $booking = Booking::create([
                 'booking_code' => 'AH-'.Str::upper(Str::random(8)),
                 'customer_id' => $request->user()->id,
@@ -156,15 +165,24 @@ class BookingController extends Controller
                 'distance_fare' => $fare['distance_fare'],
                 'time_fare' => $fare['time_fare'],
                 'extra_charge' => $fare['extra_charge'],
-                'total_fare' => $fare['total_fare'],
+                'promo_code_id' => $appliedPromo?->id,
+                'promo_code' => $appliedPromo?->code,
+                'discount_amount' => $appliedPromo ? $promoResult['discount_amount'] : 0.0,
+                'total_fare' => $appliedPromo ? $promoResult['final_total'] : $fare['total_fare'],
                 'status' => Booking::PENDING,
                 'customer_notes' => $data['customer_notes'] ?? null,
             ]);
 
+            if ($appliedPromo) {
+                $promoCodes->redeem($appliedPromo);
+            }
+
             $booking->statusHistories()->create([
                 'status' => Booking::PENDING,
                 'changed_by' => $request->user()->id,
-                'notes' => 'Booking request submitted.',
+                'notes' => $appliedPromo
+                    ? "Booking request submitted with promo code {$appliedPromo->code} (-€".number_format((float) $promoResult['discount_amount'], 2).').'
+                    : 'Booking request submitted.',
                 'created_at' => now(),
             ]);
 

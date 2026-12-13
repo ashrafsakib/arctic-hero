@@ -124,3 +124,29 @@ PHASE2_ML_MODEL_VERSION=oulu-winter-ml-v1.0
    - Check `/up` and `GET /admin/api/integrations/health` (as admin).
    - Run `php vendor/phpunit/phpunit/phpunit` in staging before cutover.
    - Confirm security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`) on public responses.
+
+---
+
+## 6. Webapp-Only Extension Modules (No External ML Server Required)
+
+Three additional full-stack modules run entirely inside the Laravel application and SQLite/MySQL database:
+
+### A. Driver Portal (`/driver`)
+- **Access:** Authenticated users with `role = driver` (`EnsureUserIsDriver` middleware, alias `driver`). Demo account seeded by `Phase2Seeder`: `mikko.virtanen@arctichero.fi` / `password`.
+- **Capabilities:**
+  - `GET /driver` — Driver's own active and completed trips, vehicle assignment, license expiry banner, and daily KPIs.
+  - `PATCH /driver/shift` — Toggle shift status (`available` / `on_trip` / `off_duty`), blocked automatically when compliance/license is expired.
+  - `PATCH /driver/trips/{booking}/status` — Advance assigned trip stages (`assigned` → `en_route` → `arrived` → `in_progress` → `completed`), syncing `Booking::status` and `BookingStatusHistory` audit trail.
+
+### B. Live Trip Tracking & Shareable ETA Link (`/track/{token}`)
+- **Schema:** Migration `2026_12_13_000001_add_tracking_token_to_bookings_table.php` adds unique `bookings.tracking_token` (auto-generated on create).
+- **Routes:**
+  - `GET /track/{token}` — Public, privacy-safe tracking page with Leaflet Oulu route map, 5-step trip timeline, live ETA, and 15-second auto-polling (`tripTrackerPage` Alpine component).
+  - `GET /api/track/{token}` — Privacy-safe JSON feed (rate-limited via `throttle:phase2-api`; omits customer email, phone, and internal admin notes).
+
+### C. Promo Codes, Receipts & Invoicing
+- **Schema:** Migration `2026_12_13_000002_create_promo_codes_table_and_booking_discount_columns.php` adds `promo_codes` table and `promo_code_id`, `promo_code`, `discount_amount`, `invoice_number`, `paid_at` on `bookings`.
+- **Routes & Capabilities:**
+  - `POST /api/promo-codes/validate` — Validates percentage/fixed discounts, date windows, minimum fare, and usage limits live during booking Step 2 (`OULU15`, `AIRPORT10` seeded by `Phase2Seeder`).
+  - `GET /admin/promo-codes` — Full admin CRUD for promo codes, usage counters, and active toggles.
+  - `GET /bookings/{booking}/receipt` & `GET /admin/bookings/{booking}/receipt` — Printable HTML invoice/receipt with auto-generated `AH-YYYY-NNNNNN` invoice number and Finnish 10% passenger transport VAT breakdown.

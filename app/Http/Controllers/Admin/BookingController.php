@@ -78,6 +78,7 @@ class BookingController extends Controller
         $data = $request->validate([
             'status' => ['required', 'in:'.implode(',', self::STATUSES)],
             'admin_notes' => ['nullable', 'string', 'max:2000'],
+            'payment_status' => ['nullable', 'in:pending,paid,invoiced,refunded'],
         ]);
 
         $nextStatus = $data['status'];
@@ -91,10 +92,19 @@ class BookingController extends Controller
                 ]);
             }
 
-            $lockedBooking->update([
+            $updates = [
                 'status' => $nextStatus,
                 'admin_notes' => $data['admin_notes'] ?? null,
-            ]);
+            ];
+
+            if (! empty($data['payment_status'])) {
+                $updates['payment_status'] = $data['payment_status'];
+                if ($data['payment_status'] === 'paid' && ! $lockedBooking->paid_at) {
+                    $updates['paid_at'] = now();
+                }
+            }
+
+            $lockedBooking->update($updates);
 
             if ($nextStatus !== $previousStatus) {
                 $lockedBooking->statusHistories()->create([

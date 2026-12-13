@@ -125,6 +125,66 @@
                         <small>Estimate uses the selected route and vehicle rates. Final fare may vary.</small>
                     </aside>
                 </div>
+                <div
+                    class="mt-4 border border-slate-200 bg-white p-4"
+                    x-data="{
+                        code: @js(old('promo_code', '')),
+                        statusText: '',
+                        statusOk: false,
+                        checking: false,
+                        async applyPromo() {
+                            if (!this.code.trim()) { this.statusText = ''; return; }
+                            this.checking = true;
+                            const totalNode = document.querySelector('[data-fare-total]');
+                            const subtotal = parseFloat((totalNode?.textContent || '0').replace(/[^0-9.]/g, '')) || 0;
+                            try {
+                                const res = await fetch(@js(route('api.promo-codes.validate')), {
+                                    method: 'POST',
+                                    headers: {
+                                        'Content-Type': 'application/json',
+                                        'Accept': 'application/json',
+                                        'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]')?.content || ''
+                                    },
+                                    body: JSON.stringify({ code: this.code, subtotal })
+                                });
+                                const body = await res.json();
+                                this.statusOk = res.ok && Boolean(body.valid);
+                                this.statusText = body.message || (this.statusOk ? 'Promo code applied.' : 'Promo code invalid.');
+                            } catch {
+                                this.statusOk = false;
+                                this.statusText = 'Could not verify promo code right now.';
+                            } finally {
+                                this.checking = false;
+                            }
+                        }
+                    }"
+                >
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-600">
+                        Promo or hotel partner code <span class="font-normal text-slate-400">Optional</span>
+                    </label>
+                    <div class="mt-2 flex flex-wrap gap-2">
+                        <input
+                            type="text"
+                            name="promo_code"
+                            x-model="code"
+                            maxlength="40"
+                            placeholder="e.g. OULU15 or AIRPORT10"
+                            class="min-h-10 flex-1 border-slate-300 font-mono text-sm uppercase focus:border-yellow-600 focus:ring-yellow-500"
+                        >
+                        <button type="button" class="ah-btn ah-btn-dark text-xs" @click="applyPromo()" :disabled="checking">
+                            <span x-show="!checking">Apply code</span>
+                            <span x-show="checking">Checking...</span>
+                        </button>
+                    </div>
+                    <p
+                        x-show="statusText"
+                        x-text="statusText"
+                        class="mt-2 text-xs font-semibold"
+                        :class="statusOk ? 'text-emerald-800' : 'text-red-700'"
+                        role="status"
+                    ></p>
+                </div>
+
                 <label class="booking-input booking-notes"><span>Notes for your driver <small>Optional</small></span><textarea name="customer_notes" rows="3" maxlength="2000" placeholder="Accessibility needs, child seat or other details">{{ $prefilledDriverNotes }}</textarea></label>
                 <p class="booking-step-error" data-step-error role="alert"></p>
                 <div class="booking-step-actions"><button type="button" class="booking-previous" data-previous-step>← Back to route</button><button type="button" class="booking-next" data-next-step>Review booking <span>→</span></button></div>

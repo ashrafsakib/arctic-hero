@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Driver;
 use App\Models\DriverDocument;
+use App\Models\PromoCode;
 use App\Models\User;
 use App\Models\Vehicle;
 use App\Models\VehicleAssignment;
@@ -163,5 +164,31 @@ class Phase2Seeder extends Seeder
                 );
             }
         }
+        PromoCode::updateOrCreate(
+            ['code' => 'OULU15'],
+            [
+                'title' => 'Oulu Winter Tourist 15% Off',
+                'discount_type' => PromoCode::TYPE_PERCENTAGE,
+                'discount_value' => 15.00,
+                'min_fare' => 15.00,
+                'max_discount' => 25.00,
+                'usage_limit' => 200,
+                'expires_at' => today()->addMonths(6),
+                'is_active' => true,
+            ]
+        );
+
+        PromoCode::updateOrCreate(
+            ['code' => 'AIRPORT10'],
+            [
+                'title' => 'Oulu Airport Transfer €10 Voucher',
+                'discount_type' => PromoCode::TYPE_FIXED,
+                'discount_value' => 10.00,
+                'min_fare' => 30.00,
+                'usage_limit' => 150,
+                'expires_at' => today()->addMonths(6),
+                'is_active' => true,
+            ]
+        );
     }
 }
